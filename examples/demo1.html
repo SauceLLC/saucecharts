@@ -73,6 +73,7 @@
                     ...commonOptions,
                     el: document.querySelector(".graph.i1"),
                     tooltip: {
+                        formatHeader: () => 'HEADER ' + Math.random(),
                         formatKey: ({value}) => `cust KEY ${value.toFixed(1)}`,
                         formatValue: ({value}) => `cust VALUE ${value.toFixed(1)}`,
                         showFirst: true,
@@ -308,9 +309,10 @@
                     }
                 });
                 sl2.addTooltip('foo', {
+                    formatHeader: () => 'HEADER ' + Math.random(),
                     format: options => {
                         if (options.chart === sl2) {
-                            return 'Custom for sl2';
+                            return 'Custom for sl2 A';
                         }
                     }
                 });
