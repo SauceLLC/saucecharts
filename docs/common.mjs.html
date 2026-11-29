@@ -264,8 +264,12 @@ import * as colorMod from './color.mjs';
  * @property {number} [linger=800] - Milliseconds to linger before hiding
  * @property {TooltipPosition} [position="leftright"] - Relative positioning of tooltip with
  *                                                      respect to the pointer
- * @property {function} [format] - Custom callback function for tooltip value
+ * @property {function} [formatHeader] - Custom callback function for tooltip header
+ * @property {function} [format] - Custom callback function for the entire tooltip (mutually exclusive
+ *                                 with formatKey and formatValue)
  * @property {function} [formatKey] - Custom callback function for tooltip key
+ * @property {function} [formatValue] - Custom callback function for tooltip value
+ * @property {function} [formatFooter] - Custom callback function for tooltip footer
  */
 
 /**
@@ -519,7 +523,7 @@ export class Chart extends EventTarget {
         this.height = options.height;
         this.parent = options.parent;
         this.isRoot = !this.parent;
-        this._tooltipViews = new Map();
+        this._tooltipViews = [];
         this._tooltips = new Map();
         this.xAxis = options.xAxis ?? {};
         this.yAxis = options.yAxis ?? {};
@@ -560,8 +564,9 @@ export class Chart extends EventTarget {
         }
         if (this.isRoot) {
             addEventListener('scroll', ev => {
-                for (const view of this._tooltipViews.values()) {
-                    let rect;
+                let rect;
+                for (let i = 0; i &lt; this._tooltipViews.length; i++) {
+                    const view = this._tooltipViews[i];
                     if (view.state.visible) {
                         if (!rect) {
                             rect = this.el.getBoundingClientRect();
@@ -616,7 +621,7 @@ export class Chart extends EventTarget {
     onResize(entries) {
         for (let i = 0; i &lt; entries.length; i++) {
             const x = entries[i];
-            if (x.target.classList.contains('sc-tooltip-box')) {
+            if (x.target._tooltipPositioner) {
                 requestAnimationFrame(() => this._onResizeTooltip(x));
             } else if (x.target === this.el) {
                 requestAnimationFrame(() => this._onResizeContainer(x));
@@ -627,7 +632,7 @@ export class Chart extends EventTarget {
     _onResizeTooltip(resize) {
         const minChange = 10;
         const courseWidth = Math.ceil(resize.borderBoxSize[0].inlineSize / minChange) * minChange;
-        resize.target._positioner.style.setProperty('--course-width', `${courseWidth}px`);
+        resize.target._tooltipPositioner.style.setProperty('--course-width', `${courseWidth}px`);
     }
 
     _onResizeContainer(resize) {
@@ -695,7 +700,8 @@ export class Chart extends EventTarget {
             this._rootSvgEl.setAttribute('viewBox', `0 0 ${this._boxWidth} ${this._boxHeight}`);
             this.el.style.setProperty('--dpr', this.devicePixelRatio);
         }
-        for (const view of this._tooltipViews.values()) {
+        for (let i = 0; i &lt; this._tooltipViews.length; i++) {
+            const view = this._tooltipViews[i];
             if (view.state.visible) {
                 this._establishTooltipViewState(view);
             }
@@ -906,10 +912,11 @@ export class Chart extends EventTarget {
         }
         if (this.isRoot) {
             const tooltipsEl = el.querySelector('.sc-tooltips');
-            for (const view of this._tooltipViews.values()) {
+            for (let i = 0; i &lt; this._tooltipViews.length; i++) {
+                const view = this._tooltipViews[i];
                 tooltipsEl.append(view.positioner);
                 plotRegionsEl.after(view.graphics);
-                this._resizeObserver.observe(view.box);
+                this._resizeObserver.observe(view.boxWrap);
             }
             for (const x of this.childCharts) {
                 x.setElement(el);
@@ -990,11 +997,14 @@ export class Chart extends EventTarget {
             options: {
                 format: options.format,
                 formatKey: options.formatKey,
+                formatValue: options.formatValue,
+                formatHeader: options.formatHeader,
+                formatFooter: options.formatFooter,
             },
             ephemeral: new Map(),
         };
         const root = this.parent ?? this;
-        let view = root._tooltipViews.get(id);
+        let view = root._tooltipViews.find(x => x.id === id);
         if (!view) {
             const positioner = createHTML({
                 name: 'div',
@@ -1006,31 +1016,47 @@ export class Chart extends EventTarget {
                     children: [{
                         name: 'div',
                         class: 'sc-tooltip-box',
-                    }]
-                }]
+                        children: [{
+                            name: 'div',
+                            class: 'sc-tooltip-header',
+                        }, {
+                            name: 'div',
+                            class: 'sc-tooltip-content',
+                        }, {
+                            name: 'div',
+                            class: 'sc-tooltip-footer',
+                        }],
+                    }],
+                }],
             });
-            const box = positioner.querySelector('.sc-tooltip-box');
-            box._positioner = positioner;
+            const boxWrap = positioner.querySelector('.sc-tooltip-box-wrap');
+            const content = boxWrap.querySelector('.sc-tooltip-content');
+            const header = boxWrap.querySelector('.sc-tooltip-header');
+            const footer = boxWrap.querySelector('.sc-tooltip-footer');
             const graphics = createSVG({name: 'g', class: 'sc-tooltip-graphics', data: {id}});
             if (root.el) {
                 root.el.querySelector('.sc-tooltips').append(positioner);
                 root._rootSvgEl.querySelector('.sc-plot-regions').after(graphics);
-                root._resizeObserver.observe(box);
+                boxWrap._tooltipPositioner = positioner;
+                root._resizeObserver.observe(boxWrap);
             }
             view = {
                 id,
                 positioner,
-                box,
+                boxWrap,
+                content,
+                header,
+                footer,
                 graphics,
                 options: {
                     padding: [0, 0, 0, 0],
                     position: 'leftright',
                     linger: 800,
                 },
-                tooltips: new Set(),
+                tooltips: [],
                 state: {suspendRefCnt: 0},
             };
-            root._tooltipViews.set(id, view);
+            root._tooltipViews.push(view);
         }
         if (options.padding != null) {
             view.options.padding = options.padding;
@@ -1045,7 +1071,7 @@ export class Chart extends EventTarget {
             view.options.pointerEvents = options.pointerEvents;
         }
         tooltip.view = view;
-        view.tooltips.add(tooltip);
+        view.tooltips.push(tooltip);
         this._tooltips.set(id, tooltip);
     }
 
@@ -1062,12 +1088,13 @@ export class Chart extends EventTarget {
             x.remove();
         }
         tooltip.ephemeral.clear();
-        tooltip.view.tooltips.delete(tooltip);
-        if (!tooltip.view.tooltips.size) {
+        tooltip.view.tooltips.splice(tooltip.view.tooltips.indexOf(tooltip), 1);
+        if (!tooltip.view.tooltips.length) {
             tooltip.view.positioner.remove();
             tooltip.view.graphics.remove();
             const root = this.parent ?? this;
-            root._tooltipViews.delete(id);
+            const idx = root._tooltipViews.findIndex(x => x.id === id);
+            root._tooltipViews.splice(idx, 1);
         }
     }
 
@@ -1101,54 +1128,64 @@ export class Chart extends EventTarget {
      */
     onTooltip({entry, tooltip}) {
         let entryEl = tooltip.ephemeral.get(`entry-${this.id}`);
-        let keyEl, valueEl;
         if (!entryEl) {
             entryEl = document.createElement('div');
             entryEl.className = 'sc-tooltip-entry';
-            entryEl.dataset.chartId = this.id;
-            keyEl = document.createElement('key');
-            valueEl = document.createElement('value');
-            tooltip.ephemeral.set(`key-${this.id}`, keyEl);
-            tooltip.ephemeral.set(`value-${this.id}`, valueEl);
-            entryEl.append(keyEl, valueEl);
-        } else {
-            keyEl = tooltip.ephemeral.get(`key-${this.id}`);
-            valueEl = tooltip.ephemeral.get(`value-${this.id}`);
+            entryEl.dataset.id = this.id;
+            if (!tooltip.options.format) {
+                entryEl.keyEl = document.createElement('key');
+                entryEl.valueEl = document.createElement('value');
+                entryEl.append(entryEl.keyEl, entryEl.valueEl);
+            }
+            tooltip.ephemeral.set(`entry-${this.id}`, entryEl);
         }
         entryEl.style.setProperty('--color', entry.color ?? this.getColor());
-        let key, value;
-        if (tooltip.options.formatKey) {
-            key = tooltip.options.formatKey({
-                value: entry.x,
-                index: entry.index,
-                entry,
-                chart: this
-            });
-        } else if (!isNaN(entry.x) &amp;&amp; entry.x !== null) {
-            if (this.xAxis.format) {
-                key = this.xAxis.format({value: entry.x, chart: this});
-            } else {
-                key = this.localeNumber(entry.x);
-            }
-        }
         if (tooltip.options.format) {
-            value = tooltip.options.format({
+            const contents = tooltip.options.format({
                 value: entry.y,
                 index: entry.index,
                 entry,
                 chart: this
             });
-        } else if (!isNaN(entry.y) &amp;&amp; entry.y !== null) {
-            if (this.yAxis.format) {
-                value = this.yAxis.format({value: entry.y, chart: this});
-            } else {
-                value = this.localeNumber(entry.y);
+            if (contents != null) {
+                entryEl.replaceChildren(contents);
+                return entryEl;
             }
-        }
-        if (key != null &amp;&amp; value != null) {
-            keyEl.replaceChildren(key);
-            valueEl.replaceChildren(value);
-            return entryEl;
+        } else {
+            let key, value;
+            if (tooltip.options.formatKey) {
+                key = tooltip.options.formatKey({
+                    value: entry.x,
+                    index: entry.index,
+                    entry,
+                    chart: this
+                });
+            } else if (Number.isFinite(entry.x) &amp;&amp; entry.x !== null) {
+                if (this.xAxis.format) {
+                    key = this.xAxis.format({value: entry.x, chart: this});
+                } else {
+                    key = this.localeNumber(entry.x);
+                }
+            }
+            if (tooltip.options.formatValue) {
+                value = tooltip.options.formatValue({
+                    value: entry.y,
+                    index: entry.index,
+                    entry,
+                    chart: this
+                });
+            } else if (Number.isFinite(entry.y) &amp;&amp; entry.y !== null) {
+                if (this.yAxis.format) {
+                    value = this.yAxis.format({value: entry.y, chart: this});
+                } else {
+                    value = this.localeNumber(entry.y);
+                }
+            }
+            if (key != null &amp;&amp; value != null) {
+                entryEl.keyEl.replaceChildren(key);
+                entryEl.valueEl.replaceChildren(value);
+                return entryEl;
+            }
         }
     }
 
@@ -1173,7 +1210,7 @@ export class Chart extends EventTarget {
             range = this._xMax - this._xMin;
         }
         const value = start + (range * percent);
-        if (isNaN(value) || value === null) {
+        if (!Number.isFinite(value)) {
             return '';
         }
         if (format) {
@@ -1198,7 +1235,8 @@ export class Chart extends EventTarget {
     }
 
     onPointerOver(ev) {
-        for (const view of this._tooltipViews.values()) {
+        for (let i = 0; i &lt; this._tooltipViews.length; i++) {
+            const view = this._tooltipViews[i];
             if (view.options.pointerEvents) {
                 this.onPointerStartForTooltip(view, ev);
             }
@@ -1431,7 +1469,8 @@ export class Chart extends EventTarget {
      */
     updateVisibleTooltips(options) {
         const root = this.parent ?? this;
-        for (const view of root._tooltipViews.values()) {
+        for (let i = 0; i &lt; root._tooltipViews.length; i++) {
+            const view = root._tooltipViews[i];
             cancelAnimationFrame(view.state.pendingUpdateAnimFrame);
             if (view.state.visible &amp;&amp; this._isTooltipViewAvailable(view)) {
                 view.state.pendingUpdateAnimFrame = requestAnimationFrame(() => {
@@ -1445,14 +1484,17 @@ export class Chart extends EventTarget {
 
     _updateTooltipView(view, options={}) {
         const contents = [];
+        const headers = [];
+        const footers = [];
         const state = view.state;
         let drawSig = state.elOffset.join();
-        for (const tooltip of view.tooltips) {
+        for (let i = 0; i &lt; view.tooltips.length; i++) {
+            const tooltip = view.tooltips[i];
             const chart = tooltip.chart;
             let xRef = state.index != null ?
                 chart.xValueToCoord(chart.normalizedData?.[state.index]?.x) :
                 state.x;
-            if (isNaN(xRef)) {
+            if (!Number.isFinite(xRef)) {
                 continue;
             }
             if (xRef >= chart._plotBox[1]) {
@@ -1463,6 +1505,28 @@ export class Chart extends EventTarget {
             const entry = chart.findNearestFromXCoord(xRef);
             if (entry === undefined || entry.x &lt; chart._xMin || entry.x > chart._xMax) {
                 continue;
+            }
+            if (tooltip.options.formatHeader) {
+                const header = tooltip.options.formatHeader({
+                    value: entry.y,
+                    index: entry.index,
+                    entry,
+                    chart,
+                });
+                if (header) {
+                    headers.push(header);
+                }
+            }
+            if (tooltip.options.formatFooter) {
+                const footer = tooltip.options.formatFooter({
+                    value: entry.y,
+                    index: entry.index,
+                    entry,
+                    chart,
+                });
+                if (footer) {
+                    footers.push(footer);
+                }
             }
             const element = chart.onTooltip({entry, tooltip});
             if (element) {
@@ -1483,7 +1547,7 @@ export class Chart extends EventTarget {
                 view.graphics.classList.add('sc-disable-animation');
             }
             try {
-                this._drawTooltipView(view, contents);
+                this._drawTooltipView(view, contents, {headers, footers});
             } finally {
                 if (disableAnim) {
                     view.positioner.offsetWidth;
@@ -1494,9 +1558,17 @@ export class Chart extends EventTarget {
         }
     }
 
-    _drawTooltipView(view, contents) {
+    _drawTooltipView(view, contents, {headers, footers}) {
         if (!contents.length) {
-            view.box.replaceChildren();
+            if (view.content.childNodes.length) {
+                view.content.replaceChildren();
+            }
+            if (view.header.childNodes.length) {
+                view.header.replaceChildren();
+            }
+            if (view.footer.childNodes.length) {
+                view.footer.replaceChildren();
+            }
             return;
         }
         const state = view.state;
@@ -1588,7 +1660,26 @@ export class Chart extends EventTarget {
             vAlign = state.vAlign;
         }
         vertLine.setAttribute('d', `M ${centerX}, ${bottom} V ${top}`);
-        view.box.replaceChildren(...contents.map(x => x.element));
+        let needReplace;
+        if (view.content.childNodes.length === contents.length) {
+            for (let i = 0; i &lt; contents.length; i++) {
+                if (contents[i].element !== view.content.childNodes[i]) {
+                    needReplace = true;
+                    break;
+                }
+            }
+        } else {
+            needReplace = true;
+        }
+        if (needReplace) {
+            view.content.replaceChildren(...contents.map(x => x.element));
+        }
+        if (view.header.childNodes.length || headers.length) {
+            view.header.replaceChildren(...headers);
+        }
+        if (view.footer.childNodes.length || footers.length) {
+            view.footer.replaceChildren(...footers);
+        }
         view.positioner.dataset.hAlign = hAlign;
         view.positioner.dataset.vAlign = vAlign;
         const f = 1 / this.devicePixelRatio;
@@ -1645,7 +1736,7 @@ export class Chart extends EventTarget {
      * @returns {number}
      */
     findNearestIndexFromXValue(value, data=this.normalizedData) {
-        if (isNaN(value) || value === null || !data || !data.length) {
+        if (!Number.isFinite(value) || !data || !data.length) {
             return;
         }
         if (this.constructor.usesEntryWidths) {
