@@ -65,8 +65,10 @@ import * as colorMod from './color.mjs';
  * @property {number} [linger=800] - Milliseconds to linger before hiding
  * @property {TooltipPosition} [position="leftright"] - Relative positioning of tooltip with
  *                                                      respect to the pointer
- * @property {function} [format] - Custom callback function for tooltip value
+ * @property {function} [format] - Custom callback function for the entire tooltip (mutually exclusive
+ *                                 with formatKey and formatValue)
  * @property {function} [formatKey] - Custom callback function for tooltip key
+ * @property {function} [formatValue] - Custom callback function for tooltip value
  */
 
 /**
@@ -791,6 +793,7 @@ export class Chart extends EventTarget {
             options: {
                 format: options.format,
                 formatKey: options.formatKey,
+                formatValue: options.formatValue,
             },
             ephemeral: new Map(),
         };
@@ -906,45 +909,60 @@ export class Chart extends EventTarget {
             entryEl = document.createElement('div');
             entryEl.className = 'sc-tooltip-entry';
             entryEl.dataset.id = this.id;
-            entryEl.keyEl = document.createElement('key');
-            entryEl.valueEl = document.createElement('value');
-            entryEl.append(entryEl.keyEl, entryEl.valueEl);
+            if (!tooltip.options.format) {
+                entryEl.keyEl = document.createElement('key');
+                entryEl.valueEl = document.createElement('value');
+                entryEl.append(entryEl.keyEl, entryEl.valueEl);
+            }
             tooltip.ephemeral.set(`entry-${this.id}`, entryEl);
         }
         entryEl.style.setProperty('--color', entry.color ?? this.getColor());
-        let key, value;
-        if (tooltip.options.formatKey) {
-            key = tooltip.options.formatKey({
-                value: entry.x,
-                index: entry.index,
-                entry,
-                chart: this
-            });
-        } else if (!isNaN(entry.x) && entry.x !== null) {
-            if (this.xAxis.format) {
-                key = this.xAxis.format({value: entry.x, chart: this});
-            } else {
-                key = this.localeNumber(entry.x);
-            }
-        }
         if (tooltip.options.format) {
-            value = tooltip.options.format({
+            const contents = tooltip.options.format({
                 value: entry.y,
                 index: entry.index,
                 entry,
                 chart: this
             });
-        } else if (!isNaN(entry.y) && entry.y !== null) {
-            if (this.yAxis.format) {
-                value = this.yAxis.format({value: entry.y, chart: this});
-            } else {
-                value = this.localeNumber(entry.y);
+            if (contents != null) {
+                entryEl.replaceChildren(contents);
+                return entryEl;
             }
-        }
-        if (key != null && value != null) {
-            entryEl.keyEl.replaceChildren(key);
-            entryEl.valueEl.replaceChildren(value);
-            return entryEl;
+        } else {
+            let key, value;
+            if (tooltip.options.formatKey) {
+                key = tooltip.options.formatKey({
+                    value: entry.x,
+                    index: entry.index,
+                    entry,
+                    chart: this
+                });
+            } else if (!isNaN(entry.x) && entry.x !== null) {
+                if (this.xAxis.format) {
+                    key = this.xAxis.format({value: entry.x, chart: this});
+                } else {
+                    key = this.localeNumber(entry.x);
+                }
+            }
+            if (tooltip.options.formatValue) {
+                value = tooltip.options.formatValue({
+                    value: entry.y,
+                    index: entry.index,
+                    entry,
+                    chart: this
+                });
+            } else if (!isNaN(entry.y) && entry.y !== null) {
+                if (this.yAxis.format) {
+                    value = this.yAxis.format({value: entry.y, chart: this});
+                } else {
+                    value = this.localeNumber(entry.y);
+                }
+            }
+            if (key != null && value != null) {
+                entryEl.keyEl.replaceChildren(key);
+                entryEl.valueEl.replaceChildren(value);
+                return entryEl;
+            }
         }
     }
 
@@ -1384,7 +1402,20 @@ export class Chart extends EventTarget {
             vAlign = state.vAlign;
         }
         vertLine.setAttribute('d', `M ${centerX}, ${bottom} V ${top}`);
-        view.box.replaceChildren(...contents.map(x => x.element));
+        let needReplace;
+        if (view.box.childNodes.length === contents.length) {
+            for (let i = 0; i < contents.length; i++) {
+                if (contents[i].element !== view.box.childNodes[i]) {
+                    needReplace = true;
+                    break;
+                }
+            }
+        } else {
+            needReplace = true;
+        }
+        if (needReplace) {
+            view.box.replaceChildren(...contents.map(x => x.element));
+        }
         view.positioner.dataset.hAlign = hAlign;
         view.positioner.dataset.vAlign = vAlign;
         const f = 1 / this.devicePixelRatio;

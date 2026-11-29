@@ -73,8 +73,8 @@
                     ...commonOptions,
                     el: document.querySelector(".graph.i1"),
                     tooltip: {
-                        formatKey: ({value}) => `cust tt k${value.toFixed(1)}`,
-                        format: ({value}) => `cust tt v${value.toFixed(1)}`,
+                        formatKey: ({value}) => `cust KEY ${value.toFixed(1)}`,
+                        formatValue: ({value}) => `cust VALUE ${value.toFixed(1)}`,
                         showFirst: true,
                     },
                     xAxis: {
@@ -310,7 +310,7 @@
                 sl2.addTooltip('foo', {
                     format: options => {
                         if (options.chart === sl2) {
-                            return 'asdf';
+                            return 'Custom for sl2';
                         }
                     }
                 });
