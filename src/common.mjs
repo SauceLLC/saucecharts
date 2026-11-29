@@ -65,10 +65,12 @@ import * as colorMod from './color.mjs';
  * @property {number} [linger=800] - Milliseconds to linger before hiding
  * @property {TooltipPosition} [position="leftright"] - Relative positioning of tooltip with
  *                                                      respect to the pointer
+ * @property {function} [formatHeader] - Custom callback function for tooltip header
  * @property {function} [format] - Custom callback function for the entire tooltip (mutually exclusive
  *                                 with formatKey and formatValue)
  * @property {function} [formatKey] - Custom callback function for tooltip key
  * @property {function} [formatValue] - Custom callback function for tooltip value
+ * @property {function} [formatFooter] - Custom callback function for tooltip footer
  */
 
 /**
