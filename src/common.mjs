@@ -902,19 +902,14 @@ export class Chart extends EventTarget {
      */
     onTooltip({entry, tooltip}) {
         let entryEl = tooltip.ephemeral.get(`entry-${this.id}`);
-        let keyEl, valueEl;
         if (!entryEl) {
             entryEl = document.createElement('div');
             entryEl.className = 'sc-tooltip-entry';
-            entryEl.dataset.chartId = this.id;
-            keyEl = document.createElement('key');
-            valueEl = document.createElement('value');
-            tooltip.ephemeral.set(`key-${this.id}`, keyEl);
-            tooltip.ephemeral.set(`value-${this.id}`, valueEl);
-            entryEl.append(keyEl, valueEl);
-        } else {
-            keyEl = tooltip.ephemeral.get(`key-${this.id}`);
-            valueEl = tooltip.ephemeral.get(`value-${this.id}`);
+            entryEl.dataset.id = this.id;
+            entryEl.keyEl = document.createElement('key');
+            entryEl.valueEl = document.createElement('value');
+            entryEl.append(entryEl.keyEl, entryEl.valueEl);
+            tooltip.ephemeral.set(`entry-${this.id}`, entryEl);
         }
         entryEl.style.setProperty('--color', entry.color ?? this.getColor());
         let key, value;
@@ -947,8 +942,8 @@ export class Chart extends EventTarget {
             }
         }
         if (key != null && value != null) {
-            keyEl.replaceChildren(key);
-            valueEl.replaceChildren(value);
+            entryEl.keyEl.replaceChildren(key);
+            entryEl.valueEl.replaceChildren(value);
             return entryEl;
         }
     }
