@@ -885,9 +885,6 @@ export class Chart extends EventTarget {
             throw new Error('Tooltip not found');
         }
         this._tooltips.delete(id);
-        for (const x of tooltip.ephemeral.values()) {
-            x.remove();
-        }
         tooltip.ephemeral.clear();
         tooltip.view.tooltips.splice(tooltip.view.tooltips.indexOf(tooltip), 1);
         if (!tooltip.view.tooltips.length) {
@@ -927,7 +924,15 @@ export class Chart extends EventTarget {
      * @param {object} options.tooltip - Tooltip
      * @returns {Element} Tooltip contents
      */
-    onTooltip({entry, tooltip}) {
+    onTooltipContent({entry, tooltip}) {
+        if (tooltip.options.format) {
+            return tooltip.options.format({
+                value: entry.y,
+                index: entry.index,
+                entry,
+                chart: this
+            });
+        }
         let entryEl = tooltip.ephemeral.get(`entry-${this.id}`);
         if (!entryEl) {
             entryEl = document.createElement('div');
@@ -941,53 +946,82 @@ export class Chart extends EventTarget {
             tooltip.ephemeral.set(`entry-${this.id}`, entryEl);
         }
         entryEl.style.setProperty('--color', entry.color ?? this.getColor());
-        if (tooltip.options.format) {
-            const contents = tooltip.options.format({
+        let key, value;
+        if (tooltip.options.formatKey) {
+            key = tooltip.options.formatKey({
+                value: entry.x,
+                index: entry.index,
+                entry,
+                chart: this
+            });
+        } else if (Number.isFinite(entry.x) && entry.x !== null) {
+            if (this.xAxis.format) {
+                key = this.xAxis.format({value: entry.x, chart: this});
+            } else {
+                key = this.localeNumber(entry.x);
+            }
+        }
+        if (tooltip.options.formatValue) {
+            value = tooltip.options.formatValue({
                 value: entry.y,
                 index: entry.index,
                 entry,
                 chart: this
             });
-            if (contents != null) {
-                entryEl.replaceChildren(contents);
-                return entryEl;
-            }
-        } else {
-            let key, value;
-            if (tooltip.options.formatKey) {
-                key = tooltip.options.formatKey({
-                    value: entry.x,
-                    index: entry.index,
-                    entry,
-                    chart: this
-                });
-            } else if (Number.isFinite(entry.x) && entry.x !== null) {
-                if (this.xAxis.format) {
-                    key = this.xAxis.format({value: entry.x, chart: this});
-                } else {
-                    key = this.localeNumber(entry.x);
-                }
-            }
-            if (tooltip.options.formatValue) {
-                value = tooltip.options.formatValue({
-                    value: entry.y,
-                    index: entry.index,
-                    entry,
-                    chart: this
-                });
-            } else if (Number.isFinite(entry.y) && entry.y !== null) {
-                if (this.yAxis.format) {
-                    value = this.yAxis.format({value: entry.y, chart: this});
-                } else {
-                    value = this.localeNumber(entry.y);
-                }
-            }
-            if (key != null && value != null) {
-                entryEl.keyEl.replaceChildren(key);
-                entryEl.valueEl.replaceChildren(value);
-                return entryEl;
+        } else if (Number.isFinite(entry.y) && entry.y !== null) {
+            if (this.yAxis.format) {
+                value = this.yAxis.format({value: entry.y, chart: this});
+            } else {
+                value = this.localeNumber(entry.y);
             }
         }
+        if (key != null && value != null) {
+            entryEl.keyEl.replaceChildren(key);
+            entryEl.valueEl.replaceChildren(value);
+            return entryEl;
+        }
+    }
+
+    /**
+     * The default tooltip header formatter
+     *
+     * @protected
+     * @param {object} options
+     * @param {DataEntry} options.entry - Data Entry
+     * @param {object} options.tooltip - Tooltip
+     * @returns {Element} Tooltip header
+     */
+    onTooltipHeader({entry, tooltip}) {
+        if (!tooltip.options.formatHeader) {
+            return;
+        }
+        return tooltip.options.formatHeader({
+            value: entry.y,
+            index: entry.index,
+            entry,
+            chart: this,
+        });
+    }
+
+    /**
+     * The default tooltip footer formatter
+     *
+     * @protected
+     * @param {object} options
+     * @param {DataEntry} options.entry - Data Entry
+     * @param {object} options.tooltip - Tooltip
+     * @returns {Element} Tooltip footer
+     */
+    onTooltipFooter({entry, tooltip}) {
+        if (!tooltip.options.formatFooter) {
+            return;
+        }
+        return tooltip.options.formatFooter({
+            value: entry.y,
+            index: entry.index,
+            entry,
+            chart: this,
+        });
     }
 
     /**
@@ -1307,29 +1341,15 @@ export class Chart extends EventTarget {
             if (entry === undefined || entry.x < chart._xMin || entry.x > chart._xMax) {
                 continue;
             }
-            if (tooltip.options.formatHeader) {
-                const header = tooltip.options.formatHeader({
-                    value: entry.y,
-                    index: entry.index,
-                    entry,
-                    chart,
-                });
-                if (header) {
-                    headers.push(header);
-                }
+            const header = chart.onTooltipHeader({entry, tooltip});
+            if (header) {
+                headers.push(header);
             }
-            if (tooltip.options.formatFooter) {
-                const footer = tooltip.options.formatFooter({
-                    value: entry.y,
-                    index: entry.index,
-                    entry,
-                    chart,
-                });
-                if (footer) {
-                    footers.push(footer);
-                }
+            const footer = chart.onTooltipFooter({entry, tooltip});
+            if (footer) {
+                footers.push(footer);
             }
-            const element = chart.onTooltip({entry, tooltip});
+            const element = chart.onTooltipContent({entry, tooltip});
             if (element) {
                 const coordinates = chart.constructor.usesEntryWidths ?
                     [chart.xValueToCoord(entry.x + entry.width / 2), chart.yValueToCoord(entry.y)] :
