@@ -335,6 +335,28 @@
         max-width: 22ch;
         overflow: hidden;
 
+        key,
+        value {
+            display: inline flex;
+            align-items: baseline;
+        }
+
+        key {
+            flex: 1 0 auto;
+            font-size: 0.96em;
+            font-weight: 450;
+            margin-right: 0.24em;
+
+            &:not(:empty)::after {
+                content: ':';
+            }
+        }
+
+        value {
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+
         .sc-tooltip-header,
         .sc-tooltip-content,
         .sc-tooltip-footer {
@@ -350,9 +372,6 @@
             font-weight: 450;
         }
 
-        .sc-tooltip-content {
-        }
-
         .sc-tooltip-entry {
             --color-dot-size: 0.6em;
             display: flex;
@@ -363,38 +382,16 @@
                 margin-bottom: 0.22em;
             }
 
-            key,
-            value {
-                display: inline flex;
-                align-items: baseline;
-            }
-
-            key {
-                flex: 1 0 auto;
-                font-size: 0.96em;
-                font-weight: 450;
-                margin-right: 0.24em;
-
-                &::before {
-                    content: '';
-                    border-radius: var(--color-dot-size);
-                    width: var(--color-dot-size);
-                    height: var(--color-dot-size);
-                    display: block;
-                    margin-right: 0.4em;
-                    background-color: var(--color);
-                    border: 0.12em solid var(--fg-color);
-                    flex: 0 0 auto;
-                }
-
-                &:not(:empty)::after {
-                    content: ':';
-                }
-            }
-
-            value {
-                font-weight: 500;
-                font-variant-numeric: tabular-nums;
+            key::before {
+                content: '';
+                border-radius: var(--color-dot-size);
+                width: var(--color-dot-size);
+                height: var(--color-dot-size);
+                display: block;
+                margin-right: 0.4em;
+                background-color: var(--color);
+                border: 0.12em solid var(--fg-color);
+                flex: 0 0 auto;
             }
         }
     }
