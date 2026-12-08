@@ -229,7 +229,7 @@
                     el: document.querySelector(".graph.i7"),
                     padding: [20, 0, 0, 0],
                     title: 'Multiple graphs',
-                    brush: {disabled: true},
+                    brush: {},
                 });
                 const sl2 = new sc.LineChart({
                     ...shared,
@@ -286,18 +286,18 @@
                     ...commonOptions,
                     xAxis: {disabled: true},
                     yAxis: {disabled: true},
-                    brush: {
-                        shared: true,
-                        type: 'visual',
-                    },
                 };
                 const height = 50;
                 const sl1 = new sc.LineChart({
                     ...shared,
                     el: document.querySelector(".graph.i8"),
-                    title: 'Multiple graphs, stacked (visual brush)',
+                    title: 'Multiple graphs, stacked (brush: data, data(nozoom), visual, visual(nozoom))',
                     padding: [10, 0, 0, 0],
                     height,
+                    brush: {
+                        shared: true,
+                        type: 'data',
+                    }
                 });
                 const sl2 = new sc.LineChart({
                     ...shared,
@@ -305,7 +305,9 @@
                     padding: [height + 20, 0, 0, 0],
                     height,
                     brush: {
-                        shared: false,
+                        shared: true,
+                        zoomType: null,
+                        disableZoom: true, // legacy
                     }
                 });
                 sl2.addTooltip('foo', {
@@ -326,7 +328,7 @@
                     height,
                     brush: {
                         shared: true,
-                        type: 'data',
+                        type: 'visual',
                     }
                 });
                 const sl4 = new sc.LineChart({
@@ -337,7 +339,8 @@
                     brush: {
                         shared: true,
                         type: 'visual',
-                        clipMask: true,
+                        zoomType: null,
+                        disableZoom: true, // legacy
                     }
                 });
 
@@ -372,7 +375,7 @@
             }
 
             if (tests.includes(9)) {
-                const size = 10000;
+                const size = 100000;
                 let i = size;
                 const data = Array.from(new Array(size)).map((x, i) => Math.sin(i / 50));
                 const sl = new sc.LineChart({
@@ -380,7 +383,7 @@
                     hidePoints: true,
                     el: document.querySelector(".graph.i9"),
                     title: 'large-data',
-                    brush: {clipMask: true, passive: true},
+                    brush: {clipMask: true, zoomType: null},
                 });
                 let iterations = 0;
                 setInterval(() => {
@@ -393,7 +396,7 @@
                     }
                     sl.setData(data);
                 }, speed);
-                sl.setBrush({x1: 100, x2: 800});
+                sl.setBrush({xValueStart: 100, xValueEnd: 800});
             }
 
             document.querySelector('#playpause').addEventListener('click', () => {

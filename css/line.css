@@ -102,6 +102,11 @@
             stroke-width: 0.04em;
             stroke: hsl(from var(--fg-color) h s calc(l + (10 * var(--shade-dir))) / 0.4);
             fill: var(--fill);
+            transition:
+                x linear var(--transition-duration),
+                y linear var(--transition-duration),
+                width linear var(--transition-duration),
+                height linear var(--transition-duration);
         }
 
         .sc-brush-handle {

@@ -113,9 +113,18 @@ import * as colorMod from './color.mjs';
  */
 
 /**
- * Coordinate range tuple
+ * Coordinate range of a single axis.  i.e. x1 -> x2
  *
  * @typedef CoordRange
+ * @type Array<number>
+ * @property {number} 0 - start coordinate
+ * @property {number} 1 - end coordinate
+ */
+
+/**
+ * Data range of a single axis. i.e x1 -> x2
+ *
+ * @typedef ValueRange
  * @type Array<number>
  * @property {number} 0 - start value
  * @property {number} 1 - end value
@@ -126,11 +135,13 @@ import * as colorMod from './color.mjs';
  *
  * @event tooltip
  * @type {object}
+ * @property {number} id - tooltip id
+ * @property {boolean} active
+ * @property {("pointer"|"api")} source - What triggered the tooltip
+ * @property {Chart} chart
  * @property {number} [x]
  * @property {number} [y]
  * @property {number} [index]
- * @property {boolean} internal - Was the event triggered internally by pointer events
- * @property {Chart} chart
  */
 
 /**
@@ -138,13 +149,13 @@ import * as colorMod from './color.mjs';
  *
  * @event zoom
  * @type {object}
- * @property {("data"|"visual")} type
- * @property {CoordRange} [xRange]
- * @property {CoordRange} [yRange]
+ * @property {boolean} active
+ * @property {("brush"|"api")} source - What triggered the zoom
+ * @property {Chart} chart
+ * @property {ValueRange} [xValueRange]
+ * @property {ValueRange} [yValueRange]
  * @property {CoordTuple} [translate]
  * @property {number} [scale]
- * @property {boolean} internal - Was the event triggered internally by pointer events
- * @property {Chart} chart
  */
 
 const defaultTooltipId = '__default__';
@@ -172,12 +183,12 @@ function _createNodes(createFunction, options) {
             Object.assign(el.dataset, options.data);
         }
         if (options.attrs) {
-            for (const [k, v] of Object.entries(options.attrs)) {
+            for (const {0: k, 1: v} of Object.entries(options.attrs)) {
                 el.setAttribute(k, v);
             }
         }
         if (options.style) {
-            for (const [k, v] of Object.entries(options.style)) {
+            for (const {0: k, 1: v} of Object.entries(options.style)) {
                 el.style.setProperty(k, v);
             }
         }
@@ -368,7 +379,7 @@ export class Chart extends EventTarget {
                 let rect;
                 for (let i = 0; i < this._tooltipViews.length; i++) {
                     const view = this._tooltipViews[i];
-                    if (view.state.visible) {
+                    if (view.state.active) {
                         if (!rect) {
                             rect = this.el.getBoundingClientRect();
                         }
@@ -503,7 +514,7 @@ export class Chart extends EventTarget {
         }
         for (let i = 0; i < this._tooltipViews.length; i++) {
             const view = this._tooltipViews[i];
-            if (view.state.visible) {
+            if (view.state.active) {
                 this._establishTooltipViewState(view);
             }
         }
@@ -520,7 +531,7 @@ export class Chart extends EventTarget {
     _drawAxis(orientation, el, options) {
         const vert = orientation === 'vertical';
         const baseline = el.querySelector('line.sc-baseline');
-        const [top, right, bottom, left] = this._plotBox;
+        const {0: top, 1: right, 2: bottom, 3: left} = this._plotBox;
         let position;
         if (vert) {
             position = options.position ?? 'left';
@@ -979,6 +990,8 @@ export class Chart extends EventTarget {
             entryEl.keyEl.replaceChildren(key);
             entryEl.valueEl.replaceChildren(value);
             return entryEl;
+        } else {
+            debugger; // XXX
         }
     }
 
@@ -1081,63 +1094,77 @@ export class Chart extends EventTarget {
     onPointerStartForTooltip(view, ev) {
         if (!this._isTooltipViewAvailable(view) ||
             this._isTooltipViewPointing(view) ||
-            !this._renderData ||
-            !this._renderData.length) {
+            !this._renderData?.length) {
             return;
         }
         const state = this._establishTooltipViewState(view);
         const pointerAborter = state.pointerAborter = new AbortController();
         const signal = pointerAborter.signal;
+        const source = 'pointer';
         signal.addEventListener('abort', () => {
-            setTimeout(() => {
-                if (view.state.pointerAborter === pointerAborter) {
-                    this._hideTooltipView(view);
+            if (state.active && state.pointerAborter === pointerAborter) {
+                if (view.options.linger) {
+                    setTimeout(() => {
+                        if (state.active && state.pointerAborter === pointerAborter) {
+                            this._hideTooltipView(view, 'pointer');
+                        }
+                    }, view.options.linger);
+                } else {
+                    this._hideTooltipView(view, 'pointer');
                 }
-            }, view.options.linger);
-            this.dispatchEvent(new CustomEvent('tooltip', {
-                detail: {internal: true, chart: this}
-            }));
+            }
         });
         // Cancel-esc pointer events are sloppy and unreliable (proven).  Kitchen sink...
-        addEventListener('pointercancel', () => pointerAborter.abort(), {signal});
-        addEventListener('pointerout', ev => !this.el.contains(ev.target) && pointerAborter.abort(),
-                         {signal});
-        this.el.addEventListener('pointerleave', () => pointerAborter.abort(), {signal});
+        addEventListener('pointercancel', () => void pointerAborter.abort(), {signal});
+        addEventListener('pointerout', ev => {
+            if (!this.el.contains(ev.target)) {
+                pointerAborter.abort();
+            }
+        }, {signal});
+        this.el.addEventListener('pointerleave', () => void pointerAborter.abort(), {signal});
         let af;
         this.el.addEventListener('pointermove', ev => {
             cancelAnimationFrame(af);
             const x = (ev.x - state.elOffset[0]) * this.devicePixelRatio;
             af = requestAnimationFrame(() => {
                 if (!pointerAborter.signal.aborted) {
-                    this._setTooltipViewPosition(view, {x, disableAnimation: true, internal: true});
+                    this._setTooltipViewPosition(view, {x, disableAnimation: true}, source);
                 }
             });
         }, {signal});
         const x = (ev.x - state.elOffset[0]) * this.devicePixelRatio;
-        this._setTooltipViewPosition(view, {x, disableAnimation: true, internal: true});
-        this._showTooltipView(view);
+        this._setTooltipViewPosition(view, {x, disableAnimation: true}, source);
+        this._showTooltipView(view, source);
     }
 
     /**
-     * Hide tooltip (if visible)
+     * Hide tooltip
      *
      * @param {string} [id] - ID of the tooltip to hide
      */
     hideTooltip(id=defaultTooltipId) {
-        return this._hideTooltipView(this._tooltips.get(id).view);
+        return this._hideTooltipView(this._tooltips.get(id).view, 'api');
     }
 
-    _hideTooltipView(view) {
-        const state = view.state;
-        if (state.pointerAborter && !state.pointerAborter.signal.aborted) {
-            state.pointerAborter.abort();
+    _hideTooltipView(view, source) {
+        if (!source) {
+            throw new TypeError('missing source');
         }
-        if (!state.visible) {
+        const state = view.state;
+        const pointerActive = state.pointerAborter?.signal.aborted === false;
+        if (!state.active) {
+            if (pointerActive) {
+                throw new Error('internal error');
+            }
             return;
         }
+        state.active = false;
         view.positioner.classList.remove('sc-active');
         view.graphics.classList.remove('sc-active');
-        state.visible = false;
+        if (pointerActive) {
+            state.pointerAborter.abort();
+        }
+        this._schedTooltipEvent(view, source);
     }
 
     /**
@@ -1150,43 +1177,50 @@ export class Chart extends EventTarget {
         if (!tooltip) {
             throw new Error('Tooltip not found');
         }
-        return this._showTooltipView(tooltip.view);
+        return this._showTooltipView(tooltip.view, 'api');
     }
 
-    _showTooltipView(view) {
-        if (!this._isTooltipViewAvailable(view) || view.state.visible) {
+    _showTooltipView(view, source) {
+        if (!source) {
+            throw new TypeError('missing source');
+        }
+        if (!this._isTooltipViewAvailable(view) || view.state.active) {
             return;
         }
         const state = this._establishTooltipViewState(view);
         const hasAnim = !view.positioner.classList.contains('sc-disable-animation') &&
             !this.el.classList.contains('sc-disable-animation');
+        state.active = true;
         if (hasAnim) {
             view.positioner.classList.add('sc-disable-animation');
         }
         view.positioner.classList.add('sc-active');
         view.graphics.classList.add('sc-active');
-        state.visible = true;
         if (hasAnim) {
             view.positioner.offsetWidth;
             view.positioner.classList.remove('sc-disable-animation');
         }
+        this._schedTooltipEvent(view, source);
     }
 
     /**
      * Increment the tooltip's suspend reference count by 1.
      * While the tooltip suspend reference count is > 0 the tooltip will not be
-     * available and thus won't be visible.
+     * available and thus won't be active.
      *
      * @param {string} [id] - ID of the tooltip to suspend
      */
     suspendTooltip(id=defaultTooltipId) {
-        this._suspendTooltipView(this._tooltips.get(id).view);
+        this._suspendTooltipView(this._tooltips.get(id).view, 'api');
     }
 
-    _suspendTooltipView(view) {
+    _suspendTooltipView(view, source) {
+        if (!source) {
+            throw new TypeError('missing source');
+        }
         view.state.suspendRefCnt++;
-        if (view.state.visible) {
-            this._hideTooltipView(view);
+        if (view.state.active) {
+            this._hideTooltipView(view, source);
         }
     }
 
@@ -1227,11 +1261,7 @@ export class Chart extends EventTarget {
     }
 
     _isTooltipViewPointing(view) {
-        return !!(
-            view.state.visible &&
-            view.state.pointerAborter &&
-            !view.state.pointerAborter.signal.aborted
-        );
+        return view.state.active === true && view.state.pointerAborter?.signal.aborted === false;
     }
 
     _establishTooltipViewState(view) {
@@ -1268,35 +1298,44 @@ export class Chart extends EventTarget {
      * Place the tooltip at specific data value coordinates or by data index
      *
      * @param {object} options
+     * @param {string} [options.id] - ID of the tooltip to position
      * @param {number} [options.x]
      * @param {number} [options.y]
      * @param {number} [options.index] - Data index
-     * @param {string} [id] - ID of the tooltip to position
      */
-    setTooltipPosition(options, id=defaultTooltipId) {
-        const tooltip = this._tooltips.get(id);
+    setTooltipPosition(options) {
+        const tooltip = this._tooltips.get(options.id || defaultTooltipId);
         if (!tooltip) {
             throw new Error('Tooltip not found');
         }
-        if (!tooltip.view.state.visible) {
+        if (!tooltip.view.state.active) {
             this._establishTooltipViewState(tooltip.view);
         }
-        return this._setTooltipViewPosition(tooltip.view, options);
+        return this._setTooltipViewPosition(tooltip.view, options, 'api');
     }
 
-    _setTooltipViewPosition(view, {x, y, index, disableAnimation, internal=false}) {
+    _setTooltipViewPosition(view, {x, y, index, disableAnimation}, source) {
+        if (!source) {
+            throw new TypeError('missing source');
+        }
         Object.assign(view.state, {x, y, index});
         this._updateTooltipView(view, {disableAnimation});
-        queueMicrotask(() => this.dispatchEvent(new CustomEvent('tooltip', {
+        this._schedTooltipEvent(view, source);
+    }
+
+    _schedTooltipEvent(view, source) {
+        const ev = new CustomEvent('tooltip', {
             detail: {
                 id: view.id,
-                x,
-                y,
-                index,
-                internal,
+                active: view.state.active,
+                source,
                 chart: this,
+                x: view.state.x,
+                y: view.state.y,
+                index: view.state.index,
             }
-        })));
+        });
+        queueMicrotask(() => this.dispatchEvent(ev));
     }
 
     /**
@@ -1307,9 +1346,9 @@ export class Chart extends EventTarget {
         for (let i = 0; i < root._tooltipViews.length; i++) {
             const view = root._tooltipViews[i];
             cancelAnimationFrame(view.state.pendingUpdateAnimFrame);
-            if (view.state.visible && this._isTooltipViewAvailable(view)) {
+            if (view.state.active && this._isTooltipViewAvailable(view)) {
                 view.state.pendingUpdateAnimFrame = requestAnimationFrame(() => {
-                    if (view.state.visible && this._isTooltipViewAvailable(view)) {
+                    if (view.state.active && this._isTooltipViewAvailable(view)) {
                         this._updateTooltipView(view, options);
                     }
                 });
@@ -1368,7 +1407,7 @@ export class Chart extends EventTarget {
                 view.graphics.classList.add('sc-disable-animation');
             }
             try {
-                this._drawTooltipView(view, contents, {headers, footers});
+                this._drawTooltipView(view, contents, headers, footers);
             } finally {
                 if (disableAnim) {
                     view.positioner.offsetWidth;
@@ -1379,17 +1418,13 @@ export class Chart extends EventTarget {
         }
     }
 
-    _drawTooltipView(view, contents, {headers, footers}) {
-        if (!contents.length) {
-            if (view.content.childNodes.length) {
-                view.content.replaceChildren();
-            }
-            if (view.header.childNodes.length) {
-                view.header.replaceChildren();
-            }
-            if (view.footer.childNodes.length) {
-                view.footer.replaceChildren();
-            }
+    _drawTooltipView(view, contents, headers, footers) {
+        const empty = contents.length + headers.length + footers.length === 0;
+        view.positioner.classList.toggle('sc-empty', empty);
+        if (empty) {
+            view.content.replaceChildren();
+            view.header.replaceChildren();
+            view.footer.replaceChildren();
             return;
         }
         const state = view.state;
@@ -1426,7 +1461,7 @@ export class Chart extends EventTarget {
         let maxY = 0;
         let hLinesCount = 0;
         for (let i = 0; i < contents.length; i++) {
-            const [x, y] = contents[i].coordinates;
+            const {0: x, 1: y} = contents[i].coordinates;
             let dot = existingDots[i];
             if (!dot) {
                 dot = createSVG({name: 'circle', class: 'sc-highlight-dot'});
@@ -1493,18 +1528,18 @@ export class Chart extends EventTarget {
             needReplace = true;
         }
         if (needReplace) {
-            view.content.replaceChildren(...contents.map(x => x.element));
+            view.content.replaceChildren.apply(view.content, contents.map(x => x.element));
         }
         if (view.header.childNodes.length || headers.length) {
-            view.header.replaceChildren(...headers);
+            view.header.replaceChildren.apply(view.header, headers);
         }
         if (view.footer.childNodes.length || footers.length) {
-            view.footer.replaceChildren(...footers);
+            view.footer.replaceChildren.apply(view.footer, footers);
         }
         view.positioner.dataset.hAlign = hAlign;
         view.positioner.dataset.vAlign = vAlign;
         const f = 1 / this.devicePixelRatio;
-        const [offtX, offtY] = state.elOffset;
+        const {0: offtX, 1: offtY} = state.elOffset;
         view.positioner.style.setProperty('--x-left', `${minX * f + offtX}px`);
         view.positioner.style.setProperty('--x-right', `${maxX * f + offtX}px`);
         view.positioner.style.setProperty('--x-center', `${centerX * f + offtX}px`);
@@ -1518,60 +1553,39 @@ export class Chart extends EventTarget {
      * Binary search for nearest data entry using an X coordinate
      *
      * @param {number} coord - X coord
-     * @param {Array<DataEntry>} [data=this._renderData]
-     * @returns {DataEntry}
+     * @returns {DataEntry|undefined}
      */
-    findNearestFromXCoord(coord, data=this._renderData) {
-        const index = this.findNearestIndexFromXCoord(coord, data);
-        return index !== undefined ? data[index] : undefined;
+    findNearestFromXCoord(coord) {
+        return this.findNearestFromXValue(this.xCoordToValue(coord));
     }
 
     /**
      * Binary search for nearest data entry using an X value
      *
      * @param {number} value - X value
-     * @param {Array<DataEntry>} [data=this._renderData]
-     * @returns {DataEntry}
+     * @returns {DataEntry|undefined}
      */
-    findNearestFromXValue(value, data=this._renderData) {
-        const index = this.findNearestIndexFromXValue(value, data);
-        return index !== undefined ? data[index] : undefined;
+    findNearestFromXValue(value) {
+        const index = this._findNearestIndexFromXValue(value, this._renderData);
+        return index != null ? this._renderData[index] : undefined;
     }
 
-    /**
-     * Binary search for nearest data index using an X coordinate
-     *
-     * @param {number} coord - X coord
-     * @param {Array<DataEntry>} [data=this.normalizedData]
-     * @returns {number}
-     */
-    findNearestIndexFromXCoord(coord, data=this.normalizedData) {
-        return this.findNearestIndexFromXValue(this.xCoordToValue(coord), data);
-    }
-
-    /**
-     * Binary search for nearest data index using an X value
-     *
-     * @param {number} value - X value
-     * @param {Array<DataEntry>} [data=this.normalizedData]
-     * @returns {number}
-     */
-    findNearestIndexFromXValue(value, data=this.normalizedData) {
+    _findNearestIndexFromXValue(value, data) {
         if (!Number.isFinite(value) || !data || !data.length) {
             return;
         }
         if (this.constructor.usesEntryWidths) {
-            return this._findNearestIndexFromXValueWithWidth(value, data);
+            return this._binarySearchXValueWithWidth(value, data);
         } else {
-            return this._findNearestIndexFromXValue(value, data);
+            return this._binarySearchXValue(value, data);
         }
     }
 
-    _findNearestIndexFromXValue(value, data) {
+    _binarySearchXValue(value, data) {
         const len = data.length;
         let left = 0;
         let right = len - 1;
-        for (let i = (len * 0.5) | 0;; i = ((right - left) * 0.5 + left) | 0) {
+        for (let i = len >> 1;; i = left + ((right - left) >> 1)) {
             const x = data[i].x;
             if (x > value) {
                 right = i;
@@ -1588,22 +1602,23 @@ export class Chart extends EventTarget {
         }
     }
 
-    _findNearestIndexFromXValueWithWidth(value, data) {
+    _binarySearchXValueWithWidth(value, data) {
         const len = data.length;
         let left = 0;
         let right = len - 1;
-        for (let i = (len * 0.5) | 0;; i = ((right - left) * 0.5 + left) | 0) {
-            const xCenter = data[i].x + data[i].width;
-            if (xCenter > value) {
+        for (let i = len >> 1;; i = left + ((right - left) >> 1)) {
+            const {x: x1, width} = data[i];
+            const x2 = x1 + width;
+            if (x1 > value) {
                 right = i;
-            } else if (xCenter < value) {
+            } else if (x2 < value) {
                 left = i;
             } else {
                 return i;
             }
             if (right - left <= 1) {
-                const lDist = value - (data[left].x + data[left].width / 2);
-                const rDist = (data[right].x + data[right].width / 2) - value;
+                const lDist = value - (data[left].x + data[left].width);
+                const rDist = data[right].x - value;
                 return lDist < rDist ? left : right;
             }
         }
@@ -1611,44 +1626,45 @@ export class Chart extends EventTarget {
 
     /**
      * @param {object} options
-     * @param {("data"|"visual")} [options.type="data"] - What coordinate scheme to use and how to keep this
-     *                                                    zoom anchored when data is updated
-     * @param {CoordRange} [options.xRange] - x axis coordinates (type=data only)
-     * @param {CoordRange} [options.yRange] - y axis coordinates (type=data only)
+     * @param {ValueRange} [options.xValueRange] - x axis data values (type=data only)
+     * @param {ValueRange} [options.yValueRange] - y axis data values (type=data only)
      * @param {CoordTuple} [options.translate] - [x, y] coordinate offsets (type=visual only)
      * @param {number} [options.scale] - Scaling factor (type=visual only)
      */
     setZoom(options) {
-        this._zoomState.rev++;
-        if (!options || options.type === null) {
-            this._zoomState.active = false;
-            this._zoomState.type = null;
-            this._zoomState.translate = this._zoomState.scale = null;
-            this._zoomState.xRange = this._zoomState.yRange = null;
+        return this._setZoom(options, 'api');
+    }
+
+    _setZoom(options, source) {
+        if (!source) {
+            throw new Error('missing source');
+        }
+        const state = this._zoomState;
+        state.rev++;
+        if (!options) {
+            state.active = false;
+            state.xValueRange = state.yValueRange = null;
+            state.translate = state.scale = null;
         } else {
-            const {xRange, yRange, translate, scale, type='data'} = options;
-            if (type === 'data') {
-                this._zoomState.translate = this._zoomState.scale = null;
-                this._zoomState.xRange = xRange ?? null;
-                this._zoomState.yRange = yRange ?? null;
-            } else if (type === 'visual') {
-                this._zoomState.xRange = this._zoomState.yRange = null;
-                this._zoomState.translate = translate ?? null;
-                this._zoomState.scale = scale ?? null;
-            } else {
-                throw new TypeError("invalid zoom type");
-            }
-            this._zoomState.active = true;
-            this._zoomState.type = type;
+            state.active = true;
+            state.xValueRange = options.xValueRange ?? null;
+            state.yValueRange = options.yValueRange ?? null;
+            state.translate = options.translate ?? null;
+            state.scale = options.scale ?? null;
         }
         this.render();
-        queueMicrotask(() => this.dispatchEvent(new CustomEvent('zoom', {
+        const ev = new CustomEvent('zoom', {
             detail: {
-                ...this._zoomState,
-                internal: !!options?._internal,
+                active: state.active,
+                source,
                 chart: this,
+                xValueRange: state.xValueRange,
+                yValueRange: state.yValueRange,
+                translate: state.translate,
+                scale: state.scale,
             }
-        })));
+        });
+        queueMicrotask(() => this.dispatchEvent(ev));
     }
 
     /**
@@ -1661,6 +1677,30 @@ export class Chart extends EventTarget {
         if (options.render !== false) {
             this.render(options);
         }
+    }
+
+    _getDataMinMax(data) {
+        let xMin, yMin, xMax, yMax;
+        xMin = yMin = Infinity;
+        xMax = yMax = -Infinity;
+        if (!this.constructor.usesEntryWidths) {
+            for (let i = 0; i < data.length; i++) {
+                const {x, y} = data[i];
+                xMin = Math.min(x, xMin);
+                xMax = Math.max(x, xMax);
+                yMin = Math.min(y, yMin);
+                yMax = Math.max(y, yMax);
+            }
+        } else {
+            for (let i = 0; i < data.length; i++) {
+                const {x, width, y} = data[i];
+                xMin = Math.min(x, xMin);
+                xMax = Math.max(x + width, xMax);
+                yMin = Math.min(y, yMin);
+                yMax = Math.max(y, yMax);
+            }
+        }
+        return {xMin, xMax, yMin, yMax};
     }
 
     /**
@@ -1707,26 +1747,28 @@ export class Chart extends EventTarget {
             this.doReset();
             return;
         }
-        options.disableAnimation ||= this.disableAnimation;
-        const manifest = this.beforeRender(options);
-        this._xMin = this.xMin;
-        this._xMax = this.xMax;
-        this._yMin = this.yMin;
-        this._yMax = this.yMax;
-        const zoomType = this._zoomState.active ? this._zoomState.type : undefined;
-        if (zoomType === 'data') {
-            this.applyDataZoom();
+        const state = {
+            disableAnimation: options.disableAnimation || this.disableAnimation,
+            xMin: this.xMin,
+            xMax: this.xMax,
+            yMin: this.yMin,
+            yMax: this.yMax,
+        };
+        if (this._zoomState.active) {
+            this.applyAnchorZoom(state);
         }
-        this.adjustScale(manifest);
-        if (zoomType === 'visual') {
-            this.applyVisualZoom();
+        this.emplaceRenderData(state);
+        this.adjustScale(state);
+        if (this._zoomState.active) {
+            this.applyVisualZoom(state);
         }
-        this.doLayout(manifest, options);
+        this.applyRenderState(state);
+        this.doLayout(state);
         const axisSig = [
-            this._xMin,
-            this._xMax,
-            this._yMin,
-            this._yMax,
+            state.xMin,
+            state.xMax,
+            state.yMin,
+            state.yMax,
             this._plotWidth,
             this._plotHeight,
             this._zoomState.rev,
@@ -1746,108 +1788,124 @@ export class Chart extends EventTarget {
                 this._drawYAxis();
             }
         }
-        this.afterRender(manifest, options);
+        this.afterRender(state);
     }
 
     /**
      * @protected
+     * @param {object} state - render state object
      */
-    applyDataZoom() {
-        if (!this._zoomState.active || this._zoomState.type !== 'data') {
-            throw new TypeError('data zoom not active');
+    applyAnchorZoom(state) {
+        if (this._zoomState.xValueRange) {
+            state.xMin = this._zoomState.xValueRange[0];
+            state.xMax = this._zoomState.xValueRange[1];
         }
-        if (this._zoomState.xRange) {
-            this._xMin = this._zoomState.xRange[0];
-            this._xMax = this._zoomState.xRange[1];
-        }
-        if (this._zoomState.yRange) {
-            this._yMin = this._zoomState.yRange[0];
-            this._yMax = this._zoomState.yRange[1];
+        if (this._zoomState.yValueRange) {
+            state.yMin = this._zoomState.yValueRange[0];
+            state.yMax = this._zoomState.yValueRange[1];
         }
     }
 
     /**
      * @protected
+     * @param {object} state - render state object
      */
-    applyVisualZoom() {
-        if (!this._zoomState.active || this._zoomState.type !== 'visual') {
-            throw new TypeError('visual zoom not active');
+    applyVisualZoom(state) {
+        let xOfft = 0;
+        let yOfft = 0;
+        const xRange = state.xMax - state.xMin;
+        const yRange = state.yMax - state.yMin;
+        if (this._zoomState.translate) {
+            xOfft = this._zoomState.translate[0] / this._plotWidth * xRange;
+            yOfft = this._zoomState.translate[1] / this._plotHeight * yRange;
         }
-        // Get offsets and size before transforms...
-        const xOfft = this._zoomState.translate ? this.xCoordScale(this._zoomState.translate[0]) : 0;
-        const yOfft = this._zoomState.translate ? this.yCoordScale(this._zoomState.translate[1]) : 0;
         if (this._zoomState.scale) {
-            this._xMax = this._xMin + (this._xMax - this._xMin) / this._zoomState.scale[0];
-            this._yMax = this._yMin + (this._yMax - this._yMin) / this._zoomState.scale[1];
+            state.xMax = state.xMin + xRange / this._zoomState.scale[0];
+            state.yMax = state.yMin + yRange / this._zoomState.scale[1];
         }
-        this._xMin += xOfft;
-        this._xMax += xOfft;
-        this._yMin += yOfft;
-        this._yMax += yOfft;
+        state.xMin += xOfft;
+        state.xMax += xOfft;
+        state.yMin += yOfft;
+        state.yMax += yOfft;
     }
 
     /**
-     * Called before any visual reflow/painting
+     * Slice and/or resample data for the view
      *
      * @protected
-     * @param {object} [options] - Render options
+     * @param {object} state - render state object
      */
-    beforeRender(options) {
-        let data = this.normalizedData;
-        if (this._zoomState.active && this._zoomState.type === 'data' && this._zoomState.xRange) {
-            const [start, end] = this._zoomState.xRange;
-            const dataPad = 2; // allow some basic regression analysis on data slice.
-            const startIndex = this.findNearestIndexFromXValue(start, data) - 1 - dataPad;
-            const endIndex = this.findNearestIndexFromXValue(end, data) + 1 + dataPad;
-            if (startIndex != null && endIndex != null) {
-                data = data.slice(Math.max(0, startIndex), Math.max(0, endIndex) + 1);
+    emplaceRenderData(state) {
+        let renderData = this.normalizedData;
+        const xMin = state.xMin;
+        const xMax = state.xMax;
+        if (xMin != null || xMax != null) {
+            const startIndex = xMin != null ? this._findNearestIndexFromXValue(xMin, renderData) : null;
+            const endIndex = xMax != null ? this._findNearestIndexFromXValue(xMax, renderData) : null;
+            if (startIndex || endIndex != null) {
+                const dataPad = 3; // allow some basic regression analysis on data slice.
+                renderData = renderData.slice(Math.max(0, (startIndex || 0) - dataPad),
+                                              endIndex != null ? endIndex + 1 + dataPad : undefined);
             }
         }
-        const resampling = this.resampleThreshold ?? data.length > this._plotWidth * this.resampleThreshold;
+        const resampling = this.resampleThreshold &&
+            renderData.length > this._plotWidth * this.resampleThreshold;
         if (resampling) {
-            data = resample(data, this._plotWidth * this.resampleTarget | 0);
+            renderData = resample(renderData, this._plotWidth * this.resampleTarget | 0);
         }
-        this._renderData = data;
-        return {data, resampling};
+        state.renderData = renderData;
+        state.resampling = resampling;
     }
 
     /**
      * @protected
+     * @param {object} state - render state object
      */
-    adjustScale({data}) {
-        if (this._yMin == null || this._yMax == null) {
-            let min = Infinity;
-            let max = -Infinity;
-            for (let i = 0; i < data.length; i++) {
-                const v = data[i].y;
-                if (v < min) {
-                    min = v;
-                }
-                if (v > max) {
-                    max = v;
-                }
-            }
-            if (this._yMin == null) {
-                this._yMin = min;
-            }
-            if (this._yMax == null) {
-                this._yMax = max;
-            }
+    adjustScale(state) {
+        const extrema = this._getDataMinMax(state.renderData);
+        if (state.xMin == null) {
+            state.xMin = extrema.xMin;
         }
+        if (state.xMax == null) {
+            state.xMax = extrema.xMax;
+        }
+        if (state.yMin == null) {
+            state.yMin = extrema.yMin;
+        }
+        if (state.yMax == null) {
+            state.yMax = extrema.yMax;
+        }
+    }
+
+
+    /**
+     * @protected
+     * @param {object} state - render state object
+     */
+    applyRenderState(state) {
+        this._xMin = state.xMin;
+        this._xMax = state.xMax;
+        this._yMin = state.yMin;
+        this._yMax = state.yMax;
+        this._renderData = state.renderData;
     }
 
     /**
      * @protected
      * @abstract
+     *
+     * @param {object} state - render state object
      */
-    doLayout(manifest, options) {
+    doLayout(state) {
         throw new Error("subclass impl required");
     }
 
     /**
      * @protected
+     *
+     * @param {object} state - render state object
      */
-    afterRender(manifest, options) {
+    afterRender(state) {
         this.updateVisibleTooltips();
     }
 
@@ -1944,6 +2002,9 @@ export class Chart extends EventTarget {
     makePath(coords, {css, closed}={}) {
         if (!coords.length) {
             return '';
+        }
+        if (coords.some(x => !Number.isFinite(x[0]) || !Number.isFinite(x[1]))) {
+            debugger; // XXX
         }
         let path = closed ?
             `M ${coords[0][0]},${this._plotBox[2]} V ${coords[0][1]}` :

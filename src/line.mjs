@@ -10,10 +10,13 @@ import * as colorMod from './color.mjs';
  *
  * @event brush
  * @type {object}
- * @property {number} x1
- * @property {number} x2
- * @property {boolean} internal - Was the event triggered internally by pointer events
+ * @property {boolean} active
+ * @property {("pointer"|"api")} source - What triggered the brush
  * @property {module:common.Chart} chart
+ * @property {ValueRange} [xValueRange]
+ * @property {ValueRange} [yValueRange]
+ * @property {CoordRange} [xCoordRange]
+ * @property {CoordRange} [yCoordRange]
  */
 
 /**
@@ -21,11 +24,16 @@ import * as colorMod from './color.mjs';
  * @property {boolean} [hidePoints] - Hide the data marker points on the line
  * @property {object} [brush] - Brush (i.e. selection) options
  * @property {boolean} [brush.disabled]
- * @property {"data"|"visual"} [brush.type="data"] - Brush selection will anchor to data or visual coordinates
+ * @property {("data"|"visual"} [brush.type="data"] - Customize the brush anchors during
+ *           pointer interaction
+ * @property {("data"|"visual"|null)} [brush.zoomType="data"] - Customize the zoom
+ *           type for pointer based brushing; set to null to disable zoom on brush finish
  * @property {boolean} [brush.showTooltip] - Allow showing tooltip when actively brushing
- * @property {boolean} [brush.disableZoom] - Disable auto-zoom when brush finishes
  * @property {boolean} [brush.clipMask] - Visually clip the brush selection to the data area
  * @property {boolean} [brush.passive] - Do not allow pointer interaction
+ * @property {boolean} [brush.snap] - Snap the brush to the nearest data entries
+ * @property {number} [brush.minPointerSpan=4] - How many pixels a brush selection must span
+ *           when created with pointer interactions;  failing this the brush is cleared
  */
 
 /**
@@ -57,10 +65,16 @@ import * as colorMod from './color.mjs';
  */
 export class LineChart extends common.Chart {
 
+    static _brushIdCounter = 1;
+
     init(options={}) {
         this.hidePoints = options.hidePoints;
         this.brush = options.brush ?? {};
         this.brush.type ??= 'data';
+        if (this.brush.zoomType === undefined) {
+            this.brush.zoomType = 'data';
+        }
+        this.brush.minPointerSpan ??= 4;
         this.segments = [];
         this._segmentEls = new Map();
         this._segmentFills = new Map();
@@ -240,32 +254,30 @@ export class LineChart extends common.Chart {
         this._segmentFills.clear();
     }
 
-    adjustScale(manifest) {
-        super.adjustScale(manifest);
-        const data = manifest.data;
-        this._xMin ??= data[0].x;
-        this._xMax ??= data[data.length - 1].x;
-        if (this._xMax === this._xMin) {
-            this._xMin -= 0.5;
-            this._xMax += 0.5;
+    adjustScale(state) {
+        super.adjustScale(state);
+        if (state.xMax === state.xMin) {
+            state.xMin -= 0.5;
+            state.xMax += 0.5;
         }
-        if (this._yMax === this._yMin) {
-            this._yMin -= 0.5;
-            this._yMax += 0.5;
+        if (state.yMax === state.yMin) {
+            state.yMin -= 0.5;
+            state.yMax += 0.5;
         }
     }
 
-    doLayout(manifest, options) {
-        const layouts = this._renderBeforeLayout(manifest, options);
+    doLayout(state) {
+        const layouts = this._renderBeforeLayout(state);
         this._renderDoLayout(layouts);
         this._prevCoords = layouts.coords;
-        this._prevData = manifest.data;
+        this._prevData = state.renderData;
     }
 
-    _renderBeforeLayout({data}, {disableAnimation}) {
+    _renderBeforeLayout(state) {
+        const data = state.renderData;
         const coords = data.map(o => [this.xValueToCoord(o.x), this.yValueToCoord(o.y)]);
         let forceLayout = false;
-        if (!disableAnimation && this._prevCoords) {
+        if (!state.disableAnimation && this._prevCoords) {
             // We can use CSS to animate the transition but we have to use a little hack
             // because it only animates when the path has the same number (or more) points.
             if (this._prevCoords.length !== coords.length) {
@@ -350,7 +362,7 @@ export class LineChart extends common.Chart {
                     });
                     this._segmentEls.set(s, el);
                     segmentAdds.push({el});
-                    if (!disableAnimation && this._prevCoords) {
+                    if (!state.disableAnimation && this._prevCoords) {
                         forceLayout = true;
                     }
                 }
@@ -449,101 +461,118 @@ export class LineChart extends common.Chart {
      * Show the current brush
      */
     showBrush() {
-        const state = this._brushState;
-        if (state.visible) {
-            return;
-        }
         this._plotRegionEl.classList.add('sc-brush-visible');
-        state.visible = true;
     }
 
     /**
-     * Hide the current brush.  Any active pointer interaction will be cancelled.
+     * Hide the current brush
      */
     hideBrush() {
-        const state = this._brushState;
-        if (state.pointerAborter && !state.pointerAborter.signal.aborted) {
-            state.pointerAborter.abort();
-        }
-        if (!state.visible) {
-            return;
-        }
         this._plotRegionEl.classList.remove('sc-brush-visible');
-        state.visible = false;
     }
 
     /**
      * Set the brush parameters.  I.e. Mark a selection on the chart.
-     * Will also show the brush if not currently visible.
      *
      * @param {object} options
-     * @param {"data"|"visual"} [options.type="data"] - Indicate what unit type the x1 and x2 options are
-     * @param {number} [options.x1] - Starting x value/coordinate
-     * @param {number} [options.x2] - Ending x value/coordinate
+     * @param {number} [options.xValueStart] - x axis starting data value
+     * @param {number} [options.xValueEnd] - x axis ending data value
+     * @param {number} [options.xCoordStart] - x axis starting coordinate
+     * @param {number} [options.xCoordEnd] - x axis ending coordinate
      */
     setBrush(options) {
         this._establishBrushState();
-        this._setBrush(options);
-        if (this._brushState.x1 != null || this._brushState.x2 != null) {
+        this._setBrush(options, 'api');
+        if (this._brushState.active) {
             this.showBrush();
         } else {
             this.hideBrush();
         }
     }
 
-    _setBrush({x1, x2, type=this.brush.type, _internal=false}) {
+    _setBrush(options, source, _noUpdate) {
+        if (!source) {
+            throw new Error("missing source");
+        }
         const state = this._brushState;
-        if (x1 !== undefined) {
-            state.x1 = (type === this.brush.type || x1 === null) ? x1 :
-                type === 'data' ?
-                    this.xValueToCoord(x1) :
-                    this.xCoordToValue(x1);
-        } else if (state.x1 == null) {
-            throw new Error('missing x1 state');
-        }
-        if (x2 !== undefined) {
-            state.x2 = (type === this.brush.type || x2 === null) ? x2 :
-                type === 'data' ?
-                    this.xValueToCoord(x2) :
-                    this.xCoordToValue(x2);
-        } else if (state.x2 == null) {
-            throw new Error('missing x2 state');
-        }
         cancelAnimationFrame(state.updateBrushAnimFrame);
-        state.updateBrushAnimFrame = requestAnimationFrame(() => this._updateBrush());
-        queueMicrotask(() => this.dispatchEvent(new CustomEvent('brush', {
-            detail: {
-                x1: state.x1,
-                x2: state.x2,
-                type: this.brush.type,
-                internal: _internal,
-                chart: this,
+        if (options == null) {
+            state.active = false;
+            state.xValueStart = state.xValueEnd = null;
+            state.xCoordStart = state.xCoordEnd = null;
+        } else {
+            const {xValueStart, xValueEnd, xCoordStart, xCoordEnd} = options;
+            if (xValueStart != null) {
+                state.xValueStart = xValueStart;
+                state.xCoordStart = null;
+            } else if (xCoordStart != null) {
+                state.xCoordStart = xCoordStart;
+                state.xValueStart = null;
             }
-        })));
+            if (xValueEnd != null) {
+                state.xValueEnd = xValueEnd;
+                state.xCoordEnd = null;
+            } else if (xCoordEnd != null) {
+                state.xCoordEnd = xCoordEnd;
+                state.xValueEnd = null;
+            }
+            if ((state.xCoordStart == null && state.xValueStart == null) ||
+                (state.xCoordEnd == null && state.xValueEnd == null)) {
+                throw new Error('incomplete brush range');
+            }
+            state.active = true;
+            if (!_noUpdate) {
+                state.updateBrushAnimFrame = requestAnimationFrame(() => this._updateBrush());
+            }
+        }
+        const ev = new CustomEvent('brush', {
+            detail: {
+                active: state.active,
+                source,
+                chart: this,
+                xValueStart: state.xValueStart,
+                xValueEnd: state.xValueEnd,
+                xCoordStart: state.xCoordStart,
+                xCoordEnd: state.xCoordEnd,
+            }
+        });
+        queueMicrotask(() => this.dispatchEvent(ev));
     }
 
     onPointerDownForBrush(ev) {
-        const state = this._establishBrushState();
-        if (state.active) {
+        this._establishBrushState();
+        if (this._brushState.ev === ev) {
+            // With shared events and charts layered on each other we'll get multiple
+            // valid pointerdown events.  Using ev.stopImmediatePropagation is the wrong
+            // thing to do though, because there can also be non shared brushes in the same
+            // coordinate space.
             return;
         }
-        const xCoord = (ev.pageX - state.chartOffsets[0]) * this.devicePixelRatio;
-        const yCoord = (ev.pageY - state.chartOffsets[1]) * this.devicePixelRatio;
-        if (xCoord < this._plotBox[3] || xCoord > this._plotBox[1] ||
-            yCoord < this._plotBox[0] || yCoord > this._plotBox[2]) {
+        console.debug("POINTER DOWN!!!!!", JSON.stringify(this._brushState));
+        const chartRect = this.el.getBoundingClientRect();
+        const chartOffsets = [chartRect.x + scrollX, chartRect.y + scrollY];
+        const xAnchor = (ev.pageX - chartOffsets[0]) * this.devicePixelRatio;
+        const yAnchor = (ev.pageY - chartOffsets[1]) * this.devicePixelRatio;
+        if (xAnchor < this._plotBox[3] || xAnchor > this._plotBox[1] ||
+            yAnchor < this._plotBox[0] || yAnchor > this._plotBox[2]) {
             return;
         }
-        const charts = this.brush.shared ? this.getAllCharts()
-            .filter(x => x.brush && x.brush.shared) : [this];
-        for (const x of charts) {
-            x._establishBrushState({active: true});
+        if (this._brushState.pointerAborter?.signal.aborted === false) {
+            console.error("multitouch?");
+            debugger; // multitouch?
+            return;
         }
+        ev.preventDefault();
+        this._brushState.ev = ev;
+        const id = this._brushState.id = this.constructor._brushIdCounter++;
+        const pointerAborter = this._brushState.pointerAborter = new AbortController();
+        const signal = pointerAborter.signal;
         const suspendedTooltips = [];
         if (!this.brush.showTooltip) {
             const root = this.parent ?? this;
-            for (const view of root._tooltipViews.values()) {
+            for (const view of root._tooltipViews) {
                 if (view.options.pointerEvents) {
-                    this._suspendTooltipView(view);
+                    this._suspendTooltipView(view, 'brush');
                     suspendedTooltips.push(view);
                 }
             }
@@ -563,75 +592,91 @@ export class LineChart extends common.Chart {
                 isNew = !ev.target.classList.contains('sc-brush-end');
             }
         }
+        const charts = this.brush.shared ?
+            this.getAllCharts().filter(x => x.brush && x.brush.shared) :
+            [this];
         for (const chart of charts) {
-            const s = chart._brushState;
-            s.handle = handle;
-            s.xAnchor = xCoord;
+            const s = chart._establishBrushState();
+            if (chart !== this) {
+                if (s.pointerAborter?.signal.aborted === false) {
+                    // Either multitouch or browser skipped cancel/up
+                    console.error("multitouch?");
+                    debugger;
+                    s.pointerAborter.abort();
+                }
+                s.id = id;
+                s.ev = ev;
+            }
+            const init = {};
             if (isNew) {
-                // Reset brush to 0 width on our pointer position
-                s.x1 = s.x2 = (chart.brush.type === 'data' ? chart.xCoordToValue(xCoord) : xCoord);
+                if (chart.brush.type === 'data') {
+                    init.xValueStart = chart.xCoordToValue(xAnchor);
+                } else if (chart.brush.type === 'visual') {
+                    init.xCoordStart = xAnchor;
+                } else {
+                    throw new Error('invalid brush type');
+                }
             }
-            // While brushing with an active pointer our brush is always visual...
-            if (chart.brush.type === 'data') {
-                s.pointerX1 = chart.xValueToCoord(s.x1);
-                s.pointerX2 = chart.xValueToCoord(s.x2);
-            } else {
-                s.pointerX1 = s.x1;
-                s.pointerX2 = s.x2;
+            // To handle smooth brushing during live data updates, convert the active handle(s) to
+            // visual coordinate schemes.  The underlying brush type is still honored once the brush
+            // finishes or for unaffected handles.
+            if (handle === 'end') {
+                init.xCoordEnd = xAnchor;
+            } else if (handle === 'start') {
+                init.xCoordStart = xAnchor;
+            } else if (handle === '*') {
+                init.xCoordStart = s.xCoordStart ?? chart.xValueToCoord(s.xValueStart);
+                init.xCoordEnd = s.xCoordEnd ?? chart.xValueToCoord(s.xValueEnd);
             }
-            if (handle === 'start') {
-                s.pointerX1 = xCoord;
-            } else if (handle === 'end') {
-                s.pointerX2 = xCoord;
-            }
+            chart._setBrush(init, 'pointer');
+            chart.showBrush();
         }
-        const pointerAborter = state.pointerAborter = new AbortController();
-        const signal = pointerAborter.signal;
         signal.addEventListener('abort', () => {
             this.el.classList.remove('sc-brushing', 'sc-sizing', 'sc-moving');
-            const hide = state.x1 === state.x2;
             for (const chart of charts) {
                 const s = chart._brushState;
-                s.active = false;
-                if (!chart.brush.disableZoom) {
-                    chart.hideBrush();
-                    if (hide) {
-                        chart.setZoom();
-                    } else {
-                        const xMin = s.x2 > s.x1 ? s.x1 : s.x2;
-                        const xMax = s.x1 < s.x2 ? s.x2 : s.x1;
-                        if (chart.brush.type === 'data') {
-                            chart.setZoom({xRange: [xMin, xMax], type: 'data', _internal: true});
-                        } else if (chart.brush.type === 'visual') {
-                            const scale = [1, 1];
-                            const translate = [0, 0];
-                            if (chart._zoomState.active && chart._zoomState.type === 'visual') {
-                                if (chart._zoomState.scale) {
-                                    scale[0] = chart._zoomState.scale[0];
-                                    scale[1] = chart._zoomState.scale[1];
-                                }
-                                if (chart._zoomState.translate) {
-                                    translate[0] = chart._zoomState.translate[0];
-                                    translate[1] = chart._zoomState.translate[1];
-                                }
-                            }
-                            // Translate is always in pre-scaled coordinates coordinates..
-                            translate[0] += (xMin - chart._plotBox[3]) / scale[0];
-                            scale[0] *= this._plotWidth / (xMax - xMin);
-                            chart.setZoom({scale, translate, type: 'visual', _internal: true});
-                        } else {
-                            throw new TypeError("invalid brush type");
-                        }
-                    }
-                } else if (hide) {
-                    chart.hideBrush();
+                if (s.ev !== ev || s.id !== id) {
+                    // maybe these are identical checks and we can use just one (probably ev)
+                    debugger;  // I think this is unlikely but let's detect and abort if so
+                    console.error("during brush signal abort our brush state was already being reused");
+                    continue;
                 }
-                if (hide) {
-                    chart._setBrush({
-                        x1: null,
-                        x2: null,
-                        _internal: true
-                    });
+                const {0: x1, 1: x2} = chart._getBrushCoords();
+                if (x1 == null || x2 == null) {
+                    debugger; // so far never seen, but I bet we can make it happen with crazy data changes/removals
+                }
+                const reset = x1 === x2 ||
+                    (Math.abs(x1 - x2) * chart.devicePixelRatio < chart.brush.minPointerSpan);
+                if (reset) {
+                    chart.hideBrush();
+                    chart._setBrush(null, 'pointer');
+                    if (chart.brush.zoomType !== null) {
+                        chart._setZoom(null, 'brush');
+                    }
+                } else {
+                    // Convert coordinate scheme to users preference
+                    const brush = {};
+                    if (chart.brush.type === 'data') {
+                        if (chart.brush.snap) {
+                            brush.xValueStart = s.xValueStart != null ?
+                                chart.findNearestFromXValue(s.xValueStart)?.x :
+                                chart.findNearestFromXCoord(s.xCoordStart)?.x;
+                            brush.xValueEnd = s.xValueEnd != null ?
+                                chart.findNearestFromXValue(s.xValueEnd)?.x :
+                                chart.findNearestFromXCoord(s.xCoordEnd)?.x;
+                        } else {
+                            brush.xValueStart = s.xValueStart ?? chart.xCoordToValue(s.xCoordStart);
+                            brush.xValueEnd = s.xValueEnd ?? chart.xCoordToValue(s.xCoordEnd);
+                        }
+                    } else {
+                        brush.xCoordStart = s.xCoordStart ?? chart.xValueToCoord(s.xValueStart);
+                        brush.xCoordEnd = s.xCoordEnd ?? chart.xValueToCoord(s.xValueEnd);
+                    }
+                    chart._setBrush(brush, 'pointer');
+                    if (chart.brush.zoomType !== null) {
+                        chart.hideBrush();
+                        chart.zoomToBrush();
+                    }
                 }
             }
             for (const x of suspendedTooltips) {
@@ -639,74 +684,139 @@ export class LineChart extends common.Chart {
             }
         });
         // Cancel-esc pointer events are sloppy and unreliable (proven).  Kitchen sink...
-        addEventListener('pointercancel', () => pointerAborter.abort(), {signal});
-        addEventListener('pointerup', () => pointerAborter.abort(), {signal});
+        addEventListener('pointercancel', () => void pointerAborter.abort(), {signal});
+        addEventListener('pointerup', () => void pointerAborter.abort(), {signal});
+        let lastXCoord = xAnchor;
         addEventListener('pointermove', ev => {
-            const xCoord = (ev.pageX - state.chartOffsets[0]) * this.devicePixelRatio;
+            const xCoord = (ev.pageX - chartOffsets[0]) * this.devicePixelRatio;
+            const xDelta = xCoord - lastXCoord;
+            lastXCoord = xCoord;
             for (let i = 0; i < charts.length; i++) {
                 const chart = charts[i];
-                const s = chart._brushState;
-                if (s.handle === '*') {
-                    const minX = Math.min(s.pointerX1, s.pointerX2);
-                    const maxX = Math.max(s.pointerX1, s.pointerX2);
-                    let d = xCoord - s.xAnchor;
-                    if (d < 0) {
-                        if (minX + d < chart._plotBox[3]) {
-                            d = chart._plotBox[3] - minX;
-                        }
-                    } else if (maxX + d > chart._plotBox[1]) {
-                        d = chart._plotBox[1] - maxX;
+                const state = chart._brushState;
+                const move = {};
+                if (handle === '*') {
+                    let x1 = state.xCoordStart;
+                    let x2 = state.xCoordEnd;
+                    if (x1 > x2) {
+                        ({0: x2, 1: x1} = [x1, x2]);
                     }
-                    s.pointerX1 += d;
-                    s.pointerX2 += d;
-                    s.xAnchor += d;
+                    let d = xDelta;
+                    if (d < 0) {
+                        if (x1 + d < chart._plotBox[3]) {
+                            d = chart._plotBox[3] - x1;
+                        }
+                    } else if (x2 + d > chart._plotBox[1]) {
+                        d = chart._plotBox[1] - x2;
+                    }
+                    move.xCoordStart = state.xCoordStart + d;
+                    move.xCoordEnd = state.xCoordEnd + d;
                 } else {
                     const boundXCoord = Math.max(chart._plotBox[3], Math.min(chart._plotBox[1], xCoord));
-                    if (s.handle === 'start') {
-                        s.pointerX1 = boundXCoord;
+                    if (handle === 'start') {
+                        move.xCoordStart = boundXCoord;
+                        if (state.xCoordEnd != null) {
+                            move.xCoordEnd = state.xCoordEnd;
+                        } else {
+                            move.xValueEnd = state.xValueEnd;
+                        }
                     } else {
-                        s.pointerX2 = boundXCoord;
+                        move.xCoordEnd = boundXCoord;
+                        if (state.xCoordStart != null) {
+                            move.xCoordStart = state.xCoordStart;
+                        } else {
+                            move.xValueStart = state.xValueStart;
+                        }
                     }
                 }
-                chart._setBrush({
-                    x1: s.handle !== 'end' ? s.pointerX1 : undefined,
-                    x2: s.handle !== 'start' ? s.pointerX2 : undefined,
-                    type: 'visual',
-                    _internal: true
-                });
+                if (chart.brush.snap) {
+                    const xValueStart = move.xCoordStart != null ?
+                        chart.findNearestFromXCoord(move.xCoordStart)?.x :
+                        chart.findNearestFromXValue(move.xValueStart)?.x;
+                    const xValueEnd = move.xCoordEnd != null ?
+                        chart.findNearestFromXCoord(move.xCoordEnd)?.x :
+                        chart.findNearestFromXValue(move.xValueEnd)?.x;
+                    if (!Number.isFinite(xValueStart) || !Number.isFinite(xValueEnd)) {
+                        console.warn('brush is invalid after snap (possibly missing/bad data)');
+                        continue;
+                    }
+                    if (move.xCoordStart != null) {
+                        move.xCoordStart = chart.xValueToCoord(xValueStart);
+                    } else if (move.xValueStart != null) {
+                        move.xValueStart = xValueStart;
+                    }
+                    if (move.xCoordEnd != null) {
+                        move.xCoordEnd = chart.xValueToCoord(xValueEnd);
+                    } else if (move.xValueEnd != null) {
+                        move.xValueEnd = xValueEnd;
+                    }
+                }
+                chart._setBrush(move, 'pointer');
             }
         }, {signal});
-        for (const chart of charts) {
-            const s = chart._brushState;
-            chart._setBrush({
-                x1: s.pointerX1,
-                x2: s.pointerX2,
-                type: 'visual',
-                _internal: true
-            });
-            chart.showBrush();
+    }
+
+    _getBrushCoords() {
+        const state = this._brushState;
+        let x1 = state.xCoordStart ??
+            (state.xValueStart != null ? this.xValueToCoord(state.xValueStart) : null);
+        let x2 = state.xCoordEnd ??
+            (state.xValueEnd != null ? this.xValueToCoord(state.xValueEnd) : null);
+        if (this.brush.snap) { // XXX we can snap here but updateBrush should not use this then.
+            x1 = x1 != null ? this.xValueToCoord(this.findNearestFromXCoord(x1)?.x) : null;
+            x2 = x2 != null ? this.xValueToCoord(this.findNearestFromXCoord(x2)?.x) : null;
         }
+        // null -> undefined so caller doesn't attempt math on coords
+        return [x1 ?? undefined, x2 ?? undefined];
     }
 
     _updateBrush() {
-        let {x1, x2} = this._brushState;
-        if (x1 == null || x2 == null) {
-            return;
+        const state = this._brushState;
+        let x1 = state.xCoordStart ??
+            (state.xValueStart != null ? this.xValueToCoord(state.xValueStart) : null);
+        let x2 = state.xCoordEnd ??
+            (state.xValueEnd != null ? this.xValueToCoord(state.xValueEnd) : null);
+        if (this.brush.snap && x1 != null && x2 != null) {
+            const snapValueStart = this.findNearestFromXCoord(x1)?.x;
+            const snapValueEnd = this.findNearestFromXCoord(x2)?.x;
+            const snapCoordStart = snapValueStart != null ? this.xValueToCoord(snapValueStart) : null;
+            const snapCoordEnd = snapValueEnd != null ? this.xValueToCoord(snapValueEnd) : null;
+            let snapped;
+            if (!Number.isFinite(snapCoordStart) || !Number.isFinite(snapCoordEnd)) {
+                debugger;
+                return;
+            }
+            if (snapCoordStart !== x1) {
+                console.log("changed", snapCoordStart, x1);
+                snapped = true;
+            } else console.log("good");
+            if (snapCoordEnd !== x2) {
+                snapped = true;
+                console.log("changed", snapCoordEnd, x2);
+            } else console.log("good");
+            x1 = snapCoordStart;
+            x2 = snapCoordEnd;
+            if (snapped) {
+                const brush = {};
+                if (state.xCoordStart != null) {
+                    brush.xCoordStart = snapCoordStart;
+                } else if (state.xValueStart != null) {
+                    brush.xValueStart = snapValueStart;
+                }
+                if (state.xCoordEnd != null) {
+                    brush.xCoordEnd = snapCoordEnd;
+                } else if (state.xValueEnd != null) {
+                    brush.xValueEnd = snapValueEnd;
+                }
+                this._setBrush(brush, 'update', /*noUpdate*/ true);
+            }
         }
-        if (this.brush.type === 'data') {
-            x1 = this.xValueToCoord(x1);
-            x2 = this.xValueToCoord(x2);
-        }
-        if (this.brush.snap) {
-            x1 = this.xValueToCoord(this.findNearestFromXCoord(x1)?.x);
-            x2 = this.xValueToCoord(this.findNearestFromXCoord(x2)?.x);
-        }
-        if (x1 === null || x2 === null || isNaN(x1) || isNaN(x2)) {
+        if (!Number.isFinite(x1) || !Number.isFinite(x2)) {
             return;
         }
         const reversed = x1 > x2;
         if (reversed) {
-            [x1, x2] = [x2, x1];
+            ({0: x2, 1: x1} = [x1, x2]);
         }
         if (x1 < this._plotBox[3]) {
             x1 = this._plotBox[3];
@@ -737,31 +847,60 @@ export class LineChart extends common.Chart {
         }
     }
 
+    /**
+     * Zoom to the current brush range
+     */
+    zoomToBrush() {
+        let {0: x1, 1: x2} = this._getBrushCoords();
+        if (!Number.isFinite(x1) || !Number.isFinite(x2)) {
+            throw new Error('no valid brush to zoom to');
+        }
+        if (x1 > x2) {
+            ({0: x2, 1: x1} = [x1, x2]);
+        }
+        const zoomType = this.brush.zoomType;
+        const zoom = {};
+        if (zoomType === 'data') {
+            zoom.xValueRange = [this.xCoordToValue(x1), this.xCoordToValue(x2)];
+        } else if (zoomType === 'visual') {
+            const scale = [1, 1];
+            const translate = [0, 0];
+            if (this._zoomState.active) {
+                debugger; // Is this correct?  why not just replace?
+                if (this._zoomState.scale) {
+                    scale[0] = this._zoomState.scale[0];
+                    scale[1] = this._zoomState.scale[1];
+                }
+                if (this._zoomState.translate) {
+                    translate[0] = this._zoomState.translate[0];
+                    translate[1] = this._zoomState.translate[1];
+                }
+            }
+            // Translate is always in pre-scaled coordinates..
+            translate[0] += (x1 - this._plotBox[3]) / scale[0];
+            scale[0] *= this._plotWidth / (x2 - x1);
+            zoom.scale = scale;
+            zoom.translate = translate;
+        } else {
+            throw new TypeError("invalid brush type");
+        }
+        this._setZoom(zoom, 'brush');
+    }
+
     _establishBrushState(extra) {
-        const chartRect = this.el.getBoundingClientRect();
-        Object.assign(this._brushState, {
-            chartOffsets: [chartRect.x + scrollX, chartRect.y + scrollY],
-        }, extra);
-        return this._brushState;
+        return Object.assign(this._brushState, extra);
     }
 
     afterRender(...args) {
         super.afterRender(...args);
         if (this._brushState.active) {
-            this._setBrush({
-                x1: this._brushState.handle !== 'end' ? this._brushState.pointerX1 : undefined,
-                x2: this._brushState.handle !== 'start' ? this._brushState.pointerX2 : undefined,
-                type: 'visual',
-                _internal: true
-            });
-        } else if (this._brushState.visible) {
             this._updateBrush();
         }
     }
 
     adjustSize(...args) {
         super.adjustSize(...args);
-        if (this._brushState.visible) {
+        if (this._brushState.active) {
             this._updateBrush();
         }
     }

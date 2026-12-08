@@ -203,6 +203,10 @@
         translate: var(--x) var(--y);
         transition: translate var(--transition-duration) linear;
 
+        &.sc-empty {
+            display: none;
+        }
+
         &:not(.sc-active) {
             opacity: 0;
             visibility: hidden;

@@ -78,10 +78,10 @@ export class BarChart extends common.Chart {
         this._barFills.clear();
     }
 
-    doLayout(manifest, options) {
-        this._renderDoLayout(this._renderBeforeLayout(manifest, options), options);
-        this._prevXRange = [this._xMin, this._xMax];
-        this._prevYRange = [this._yMin, this._yMax];
+    doLayout(state) {
+        this._renderDoLayout(this._renderBeforeLayout(state), state);
+        this._prevXRange = [state.xMin, state.xMax];
+        this._prevYRange = [state.yMin, state.yMax];
         this._schedGC();
     }
 
@@ -94,34 +94,39 @@ export class BarChart extends common.Chart {
             // [[width, y], [width, y], ...]
             let offt = 0;
             for (let i = 0; i < data.length; i++) {
-                const o = data[i];
-                norm[i] = {index: i, width: o[0], x: offt, y: o[1], ref: o};
-                offt += o[0];
+                const ref = data[i];
+                const {0: width, 1: y} = ref;
+                norm[i] = {index: i, x: offt, width, y, ref};
+                offt += width;
             }
         } else if (typeof data[0] === 'object' && Object.getPrototypeOf(data[0]) === Object.prototype) {
             if (data[0].width != null && data[0].y != null && data[0].x === undefined) {
-                // [{width, y, ...}, {width, y, ...}, ...]
+                // [{width, y}, {width, y}, ...]
                 // x is calculated based on all bars being edge to edge
-                let prev = norm[0] = {...data[0], index: 0, x: 0, ref: data[0]};
-                for (let i = 1; i < data.length; i++) {
-                    const o = data[i];
-                    prev = norm[i] = {...o, index: i, x: prev.x + prev.width, ref: o};
+                let offt = 0;
+                for (let i = 0; i < data.length; i++) {
+                    const ref = data[i];
+                    const {width, y} = ref;
+                    norm[i] = {index: i, x: offt, width, y, ref};
+                    offt += width;
                 }
             } else if (data[0].x != null && data[0].y != null && data[0].width === undefined) {
-                // [{x, y, ...}, {x, y, ...}, ...]
+                // [{x, y}, {x, y}, ...]
                 // width becomes the implicit gaps between entries (gap to next, so last entry is a sentinel)
                 for (let i = 0; i < data.length - 1; i++) {
-                    const o = data[i];
-                    norm[i] = {...o, index: i, width: data[i + 1].x - o.x, ref: o};
+                    const ref = data[i];
+                    const {x, y} = ref;
+                    norm[i] = {index: i, x, width: data[i + 1].x - x, y, ref};
                 }
                 const end = data.length - 1;
-                norm[end] = {...data[end], index: end, width: 0, ref: data[end]};
+                norm[end] = {index: end, x: data[end].x, width: 0, y: data[end].y, ref: data[end]};
             } else if (data[0].x != null && data[0].y != null && data[0].width != null) {
-                // [{width, x, y, ...}, {width, x, y, ...}, ...]
+                // [{width, x, y}, {width, x, y}, ...]
                 // Full custom placement and size
-                for (let i = 1; 0 < data.length; i++) {
-                    const o = data[i];
-                    norm[i] = {...o, index: i, ref: o};
+                for (let i = 0; i < data.length; i++) {
+                    const ref = data[i];
+                    const {width, x, y} = ref;
+                    norm[i] = {index: i, x, width, y, ref};
                 }
             } else {
                 throw new TypeError('unable to infer data structure');
@@ -133,15 +138,16 @@ export class BarChart extends common.Chart {
                 // Importantly, we need unique objects for the data ref and not primatives..
                 // Option 1: do not allow this, throw TypeError
                 // Option 2: alter the users data (they did give it to us)
+                const ref = data[i];
                 let y;
-                if (typeof data[i] === 'number') {
+                if (typeof ref === 'number') {
                     convWarn++;
-                    y = data[i];
+                    y = ref;
                     data[i] = new Number(y);
                 } else {
-                    y = +data[i];
+                    y = +ref;
                 }
-                norm[i] = {index: i, width: 1, x: i, y, ref: data[i]};
+                norm[i] = {index: i, x: i, width: 1, y, ref};
             }
             if (convWarn) {
                 console.warn(`Converted ${convWarn} primative numbers to unique objects.`);
@@ -150,27 +156,25 @@ export class BarChart extends common.Chart {
         return norm;
     }
 
-    adjustScale(manifest) {
-        super.adjustScale(manifest);
-        const data = manifest.data;
-        this._xMin ??= data[0].x;
-        this._xMax ??= data[data.length - 1].x + data[data.length - 1].width;
-        if (this._yMax === this._yMin) {
-            this._yMin -= 1;
+    adjustScale(state) {
+        super.adjustScale(state);
+        if (Number.isFinite(state.yMax) && state.yMax === state.yMin) {
+            state.yMin -= 1;
         }
     }
 
-    _renderBeforeLayout({data}, options={}) {
+    _renderBeforeLayout(state) {
+        const data = state.renderData;
         const unclaimed = new Map(this._bars);
         const layout = {
             add: [],
             remove: [],
             update: [],
         };
-        const yMinCoord = this.yValueToCoord(Math.max(0, this._yMin));
+        const yMinCoord = this.yValueToCoord(Math.max(0, state.yMin));
         const adding = [];
-        for (let index = 0; index < data.length; index++) {
-            const entry = data[index];
+        for (let i = 0; i < data.length; i++) {
+            const entry = data[i];
             const x1 = this.xValueToCoord(entry.x);
             const x2 = this.xValueToCoord(entry.x + entry.width);
             const y = this.yValueToCoord(entry.y);
@@ -235,7 +239,7 @@ export class BarChart extends common.Chart {
             this._barsPendingRemoval.set(key, bar);
             layout.remove.push(bar);
         }
-        if (options.disableAnimation) {
+        if (state.disableAnimation) {
             // Terminate any active animations from previously removed bars (test case: aggressive resizing)
             for (const bar of this._barsPendingRemoval.values()) {
                 layout.remove.push(bar);
@@ -264,20 +268,20 @@ export class BarChart extends common.Chart {
         return this._plotBox[2] - ((value - domain[0]) * (this._plotHeight / (domain[1] - domain[0])));
     }
 
-    _renderDoLayout(layout, {disableAnimation}={}) {
-        const baselineY = this.yValueToCoord(Math.max(0, this._yMin));
+    _renderDoLayout(layout, state) {
+        const baselineY = this.yValueToCoord(Math.max(0, state.yMin));
         const shiftY = this._prevXRange ?
-            this.yValueToCoordUsing(Math.max(0, this._yMin), this._prevYRange) - baselineY :
+            this.yValueToCoordUsing(Math.max(0, state.yMin), this._prevYRange) - baselineY :
             0;
         for (let i = 0; i < layout.add.length; i++) {
             const {el, attrs} = layout.add[i];
-            if (!disableAnimation) {
+            if (!state.disableAnimation) {
                 const centerX = attrs.x + attrs.width / 2;
                 el.setAttribute('d', this._makeBarPath(centerX, baselineY + shiftY, 0, 0));
             }
             this._barsEl.append(el);
         }
-        if (!disableAnimation && layout.add.length) {
+        if (!state.disableAnimation && layout.add.length) {
             this._rootSvgEl.clientWidth;
         }
         for (let i = 0; i < layout.update.length; i++) {
@@ -289,7 +293,7 @@ export class BarChart extends common.Chart {
         }
         for (let i = 0; i < layout.remove.length; i++) {
             const {attrs, el} = layout.remove[i];
-            if (!disableAnimation) {
+            if (!state.disableAnimation) {
                 const centerX = attrs.x + attrs.width / 2;
                 el.setAttribute('d', this._makeBarPath(centerX, baselineY, 0, 0));
             } else {
@@ -301,14 +305,13 @@ export class BarChart extends common.Chart {
     _makeBarPath(x, y, width, height) {
         const radius = Math.min(this.barRadius, width * 0.5, Math.abs(height));
         const rCtrl = height < 0 ? -radius : radius;
-        return (
-            `M ${x},${y + height} ` +
-            `v ${-height + rCtrl} ` +
-            `q 0,${-rCtrl} ${radius},${-rCtrl} ` +
-            `h ${width - (2 * radius)} ` +
-            `q ${radius},0 ${radius},${rCtrl} ` +
+        const path = (
+            `M ${x},${y + height} v ${-height + rCtrl} q 0,${-rCtrl} ${radius},${-rCtrl} ` +
+            `h ${width - (2 * radius)} q ${radius},0 ${radius},${rCtrl} ` +
             `v ${height - rCtrl} Z`
         );
+        if (path.match(/NaN|Infinity/)) debugger; // XXX
+        return path;
     }
 
     _schedGC() {
