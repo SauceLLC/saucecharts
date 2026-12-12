@@ -523,10 +523,6 @@ table.props {
   font-size: 0.9em;
   margin: 0.5em 0;
 
-  .description {
-    width: 50%;
-  }
-
   td.attributes {
     font-style: italic;
     font-size: 0.84em;
