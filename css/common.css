@@ -1,7 +1,7 @@
 .saucechart {
     --transition-duration: 400ms;
     --axis-padding: 0.5em;
-    touch-action: none;
+    touch-action: pan-y;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
