@@ -63,8 +63,9 @@ import * as colorMod from './color.mjs';
  * @property {boolean} [disabled]
  * @property {number} [linger=800] - Milliseconds to linger before hiding
  * @property {boolean} [pointerEvents] - Does the tooltip respond to pointer interactions
- * @property {TooltipPosition} [position="leftright"] - Relative positioning of tooltip with
- *           respect to the pointer
+ * @property {TooltipPosition|function} [position="leftright"] - Relative positioning of tooltip with
+ *           respect to the pointer.  If a function, the return value should be an array containing
+ *           the horizontal and/or vertical component of a {@link module:common~TooltipPosition}
  * @property {function} [formatHeader] - Custom callback function for tooltip header
  * @property {function} [format] - Custom callback function for the entire tooltip (mutually exclusive
  *           with formatKey and formatValue)
@@ -1837,7 +1838,7 @@ export class Chart extends EventTarget {
             xOfft = this._zoomState.translate[0] / this._plotWidth * xRange;
             yOfft = this._zoomState.translate[1] / this._plotHeight * yRange;
         }
-        if (this._zoomState.scale && this._zoomState !== 1) {
+        if (this._zoomState.scale) {
             state.xMax = state.xMin + xRange / this._zoomState.scale;
             state.yMax = state.yMin + yRange / this._zoomState.scale;
         }

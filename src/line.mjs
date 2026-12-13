@@ -36,8 +36,8 @@ import * as colorMod from './color.mjs';
  * @property {boolean} [brush.passive] - Do not allow pointer interaction
  * @property {boolean} [brush.snap] - Snap the brush to the nearest data entries
  * @property {number} [brush.handleWidth=8] - How wide to make the brush size handles
- * @property {number} [brush.minPointerSpan=4] - How many pixels a brush selection must span
- *           when created with pointer interactions;  failing this the brush is reset
+ * @property {number} [brush.minPointerSpan=4] - How many pixels a pointer must move to satisify
+ *           a new brush selection
  */
 
 /**
@@ -47,9 +47,9 @@ import * as colorMod from './color.mjs';
  * @typedef {object} LineChartSegment
  * @property {number} x - The left x data value to begin this segment at
  * @property {number} width - Width in data value units
- * @property {module:color~ColorParsable} [color] - Fill color or gradient for region
  * @property {number} [y=yMax] - The top y data value to begin the segment at
- * @property {number} [height=yMax-yMin] - Height in data value units
+ * @property {number} [height=y-yMin] - Height in data value units
+ * @property {module:color~ColorParsable} [color] - Fill color or gradient for region
  */
 
 /**
