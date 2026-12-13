@@ -34,9 +34,9 @@
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#beforeSetElement">beforeSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#afterSetElement">afterSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#doLayout">doLayout</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setData">setData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xCoordScale">xCoordScale</a></li>
@@ -44,16 +44,17 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xValueScale">xValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#makePath">makePath</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#addTooltip">addTooltip</a></li>
@@ -63,7 +64,6 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#afterRender">afterRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#render">render</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onTooltipFooter">onTooltipFooter</a></li>
@@ -88,9 +88,9 @@
 <li data-type="method" class="" style="display: none;"><a href="module-color.Color.html#light">light</a></li>
 <li data-type="method" class="static" style="display: none;"><a href="module-color.Color.html#.fromHex">fromHex</a></li></ul></li><li><a href="module-color.Gradient.html">Gradient</a><ul class='methods'><li data-type="method" class="" style="display: none;"><a href="module-color.Gradient.html#addColor">addColor</a></li>
 <li data-type="method" class="static" style="display: none;"><a href="module-color.Gradient.html#.fromObject">fromObject</a></li></ul></li><li><a href="module-color.LinearGradient.html">LinearGradient</a><ul class='methods'><li data-type="method" class="inherited overrides" style="display: none;"><a href="module-color.LinearGradient.html#addColor">addColor</a></li></ul></li><li><a href="module-common.Chart.html">Chart</a><ul class='methods'><li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#normalizeData">normalizeData</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setData">setData</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xCoordScale">xCoordScale</a></li>
@@ -99,16 +99,17 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#adjustScale">adjustScale</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#makePath">makePath</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#addTooltip">addTooltip</a></li>
@@ -118,7 +119,6 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#afterRender">afterRender</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#render">render</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onTooltipFooter">onTooltipFooter</a></li>
@@ -138,6 +138,7 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#doLayout">doLayout</a></li></ul></li><li><a href="module-line.LineChart.html">LineChart</a><ul class='methods'><li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#adjustScale">adjustScale</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#hideBrush">hideBrush</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#zoomToBrush">zoomToBrush</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#setBrush">setBrush</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#showBrush">showBrush</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#afterRender">afterRender</a></li>
@@ -148,9 +149,9 @@
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#afterSetElement">afterSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#doLayout">doLayout</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#normalizeData">normalizeData</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setData">setData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xCoordScale">xCoordScale</a></li>
@@ -158,15 +159,16 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xValueScale">xValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#makePath">makePath</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#addTooltip">addTooltip</a></li>
@@ -176,7 +178,6 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#render">render</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onTooltipFooter">onTooltipFooter</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#getColor">getColor</a></li>

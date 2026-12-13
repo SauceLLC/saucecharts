@@ -34,9 +34,9 @@
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#beforeSetElement">beforeSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#afterSetElement">afterSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#doLayout">doLayout</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setData">setData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xCoordScale">xCoordScale</a></li>
@@ -44,16 +44,17 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xValueScale">xValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#makePath">makePath</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#addTooltip">addTooltip</a></li>
@@ -63,7 +64,6 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#afterRender">afterRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#render">render</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onTooltipFooter">onTooltipFooter</a></li>
@@ -88,9 +88,9 @@
 <li data-type="method" class="" style="display: none;"><a href="module-color.Color.html#light">light</a></li>
 <li data-type="method" class="static" style="display: none;"><a href="module-color.Color.html#.fromHex">fromHex</a></li></ul></li><li><a href="module-color.Gradient.html">Gradient</a><ul class='methods'><li data-type="method" class="" style="display: none;"><a href="module-color.Gradient.html#addColor">addColor</a></li>
 <li data-type="method" class="static" style="display: none;"><a href="module-color.Gradient.html#.fromObject">fromObject</a></li></ul></li><li><a href="module-color.LinearGradient.html">LinearGradient</a><ul class='methods'><li data-type="method" class="inherited overrides" style="display: none;"><a href="module-color.LinearGradient.html#addColor">addColor</a></li></ul></li><li><a href="module-common.Chart.html">Chart</a><ul class='methods'><li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#normalizeData">normalizeData</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setData">setData</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xCoordScale">xCoordScale</a></li>
@@ -99,16 +99,17 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#adjustScale">adjustScale</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#makePath">makePath</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#addTooltip">addTooltip</a></li>
@@ -118,7 +119,6 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#afterRender">afterRender</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#render">render</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onTooltipFooter">onTooltipFooter</a></li>
@@ -138,6 +138,7 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#doLayout">doLayout</a></li></ul></li><li><a href="module-line.LineChart.html">LineChart</a><ul class='methods'><li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#adjustScale">adjustScale</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#hideBrush">hideBrush</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#zoomToBrush">zoomToBrush</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#setBrush">setBrush</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#showBrush">showBrush</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#afterRender">afterRender</a></li>
@@ -148,9 +149,9 @@
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#afterSetElement">afterSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#doLayout">doLayout</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#normalizeData">normalizeData</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setData">setData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xCoordScale">xCoordScale</a></li>
@@ -158,15 +159,16 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xValueScale">xValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#makePath">makePath</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#addTooltip">addTooltip</a></li>
@@ -176,7 +178,6 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#render">render</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onTooltipFooter">onTooltipFooter</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#getColor">getColor</a></li>
@@ -473,7 +474,7 @@
         <key class="tag-description">Description:</key>
         <value class="tag-description">Chart Tooltip positions
 
-A string containing horizontal and/or veritical placement hints.</value>
+A string containing horizontal and/or vertical placement hints.</value>
     
 
 
@@ -1035,7 +1036,7 @@ A string containing horizontal and/or veritical placement hints.</value>
                 </td>
             
 
-            <td class="description last">Custom axis label padding.  CSS units permitted</td>
+            <td class="description last">Custom axis label padding in CSS units</td>
         </tr>
 
     
@@ -1218,42 +1219,6 @@ A string containing horizontal and/or veritical placement hints.</value>
 
         <tr>
             
-                <td class="name"><code>padding</code></td>
-            
-
-            <td class="type">
-                
-                    
-<span class="param-type"><a href="module-common.html#~BoxArray">BoxArray</a></span>
-
-
-
-                
-            </td>
-
-            
-                <td class="attributes">
-                    
-                        &lt;optional&gt;
-                    
-
-                    
-                </td>
-            
-
-            
-                <td class="default">
-                
-                </td>
-            
-
-            <td class="description last">Padding offsets for tooltip box</td>
-        </tr>
-
-    
-
-        <tr>
-            
                 <td class="name"><code>linger</code></td>
             
 
@@ -1292,6 +1257,42 @@ A string containing horizontal and/or veritical placement hints.</value>
 
         <tr>
             
+                <td class="name"><code>pointerEvents</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean">boolean</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
+            
+
+            <td class="description last">Does the tooltip respond to pointer interactions</td>
+        </tr>
+
+    
+
+        <tr>
+            
                 <td class="name"><code>position</code></td>
             
 
@@ -1299,6 +1300,9 @@ A string containing horizontal and/or veritical placement hints.</value>
                 
                     
 <span class="param-type"><a href="module-common.html#~TooltipPosition">TooltipPosition</a></span>
+|
+
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function">function</a></span>
 
 
 
@@ -1324,7 +1328,8 @@ A string containing horizontal and/or veritical placement hints.</value>
             
 
             <td class="description last">Relative positioning of tooltip with
-                                                     respect to the pointer</td>
+          respect to the pointer.  If a function, the return value should be an array containing
+          the horizontal and/or vertical component of a <a href="module-common.html#~TooltipPosition"><code>module:common~TooltipPosition</code></a></td>
         </tr>
 
     
@@ -1397,7 +1402,7 @@ A string containing horizontal and/or veritical placement hints.</value>
             
 
             <td class="description last">Custom callback function for the entire tooltip (mutually exclusive
-                                with formatKey and formatValue)</td>
+          with formatKey and formatValue)</td>
         </tr>
 
     
@@ -1607,7 +1612,7 @@ A string containing horizontal and/or veritical placement hints.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line76">line 76</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line77">line 77</a>
         </value>
     
 </div>
@@ -1685,7 +1690,7 @@ A string containing horizontal and/or veritical placement hints.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line83">line 83</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line84">line 84</a>
         </value>
     
 </div>
@@ -1763,7 +1768,7 @@ A string containing horizontal and/or veritical placement hints.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line90">line 90</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line91">line 91</a>
         </value>
     
 </div>
@@ -1911,7 +1916,7 @@ A string containing horizontal and/or veritical placement hints.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line97">line 97</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line98">line 98</a>
         </value>
     
 </div>
@@ -2059,7 +2064,7 @@ A string containing horizontal and/or veritical placement hints.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line106">line 106</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line107">line 107</a>
         </value>
     
 </div>
@@ -2096,7 +2101,155 @@ A string containing horizontal and/or veritical placement hints.</value>
 <div class="details">
     
         <key class="tag-description">Description:</key>
-        <value class="tag-description">Coordinate range tuple</value>
+        <value class="tag-description">Coordinate range of a single axis.  i.e. x1 -> x2</value>
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h4 class="subsection-title">Properties:</h4>
+        
+
+<table class="props">
+    <thead>
+    <tr>
+        
+            <th class="name">Name</th>
+        
+        <th class="type">Type</th>
+        
+        
+        <th class="description last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>0</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
+
+
+
+                
+            </td>
+
+            
+
+            
+
+            <td class="description last">start coordinate</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>1</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
+
+
+
+                
+            </td>
+
+            
+
+            
+
+            <td class="description last">end coordinate</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <key class="tag-source">Source:</key>
+        <value class="tag-source">
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line116">line 116</a>
+        </value>
+    
+</div>
+
+
+    
+</div>
+
+            
+                
+<div class="section-wrap">
+    <h4 class="name" id="~ValueRange">ValueRange</h4>
+
+    
+
+
+    
+        <h5 class="h5-types">Type:</h5>
+        <ul>
+            <li>
+                
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">Array</a>.&lt;<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a>></span>
+
+
+
+            </li>
+        </ul>
+    
+
+    
+
+    
+
+<div class="details">
+    
+        <key class="tag-description">Description:</key>
+        <value class="tag-description">Data range of a single axis. i.e x1 -> x2</value>
     
 
 
@@ -2207,7 +2360,237 @@ A string containing horizontal and/or veritical placement hints.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line115">line 115</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line125">line 125</a>
+        </value>
+    
+</div>
+
+
+    
+</div>
+
+            
+                
+<div class="section-wrap">
+    <h4 class="name" id="~ZoomOptions">ZoomOptions</h4>
+
+    
+
+
+    
+        <h5 class="h5-types">Type:</h5>
+        <ul>
+            <li>
+                
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object">object</a></span>
+
+
+
+            </li>
+        </ul>
+    
+
+    
+
+    
+
+<div class="details">
+    
+        <key class="tag-description">Description:</key>
+        <value class="tag-description">Zoom options</value>
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h4 class="subsection-title">Properties:</h4>
+        
+
+<table class="props">
+    <thead>
+    <tr>
+        
+            <th class="name">Name</th>
+        
+        <th class="type">Type</th>
+        
+            <th class="attributes"></th>
+        
+        
+        <th class="description last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>xValueRange</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="module-common.html#~ValueRange">ValueRange</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last">x axis data values</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>yValueRange</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="module-common.html#~ValueRange">ValueRange</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last">y axis data values</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>translate</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="module-common.html#~CoordTuple">CoordTuple</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last">[x, y] coordinate offsets</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>scale</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last">Scaling factor</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <key class="tag-source">Source:</key>
+        <value class="tag-source">
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line134">line 134</a>
         </value>
     
 </div>
@@ -2602,7 +2985,7 @@ A string containing horizontal and/or veritical placement hints.</value>
 
             
 
-            <td class="description last">Plot padding in DPI adjusted coordinates.</td>
+            <td class="description last">Plot padding in CSS pixels</td>
         </tr>
 
     
@@ -2850,7 +3233,7 @@ A string containing horizontal and/or veritical placement hints.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line273">line 273</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line296">line 296</a>
         </value>
     
 </div>
@@ -2940,6 +3323,129 @@ A string containing horizontal and/or veritical placement hints.</value>
     </thead>
 
     <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>id</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string">string</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last">tooltip id</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>active</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean">boolean</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>source</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type">"pointer"</span>
+|
+
+<span class="param-type">"api"</span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last">What triggered the tooltip</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>chart</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="module-common.Chart.html">Chart</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
     
 
         <tr>
@@ -3037,66 +3543,6 @@ A string containing horizontal and/or veritical placement hints.</value>
         </tr>
 
     
-
-        <tr>
-            
-                <td class="name"><code>internal</code></td>
-            
-
-            <td class="type">
-                
-                    
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean">boolean</a></span>
-
-
-
-                
-            </td>
-
-            
-                <td class="attributes">
-                    
-
-                    
-                </td>
-            
-
-            
-
-            <td class="description last">Was the event triggered internally by pointer events</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>chart</code></td>
-            
-
-            <td class="type">
-                
-                    
-<span class="param-type"><a href="module-common.Chart.html">Chart</a></span>
-
-
-
-                
-            </td>
-
-            
-                <td class="attributes">
-                    
-
-                    
-                </td>
-            
-
-            
-
-            <td class="description last"></td>
-        </tr>
-
-    
     </tbody>
 </table>
 
@@ -3117,7 +3563,7 @@ A string containing horizontal and/or veritical placement hints.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line124">line 124</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line145">line 145</a>
         </value>
     
 </div>
@@ -3223,16 +3669,13 @@ A string containing horizontal and/or veritical placement hints.</value>
 
         <tr>
             
-                <td class="name"><code>type</code></td>
+                <td class="name"><code>active</code></td>
             
 
             <td class="type">
                 
                     
-<span class="param-type">"data"</span>
-|
-
-<span class="param-type">"visual"</span>
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean">boolean</a></span>
 
 
 
@@ -3256,13 +3699,76 @@ A string containing horizontal and/or veritical placement hints.</value>
 
         <tr>
             
-                <td class="name"><code>xRange</code></td>
+                <td class="name"><code>source</code></td>
             
 
             <td class="type">
                 
                     
-<span class="param-type"><a href="module-common.html#~CoordRange">CoordRange</a></span>
+<span class="param-type">"brush"</span>
+|
+
+<span class="param-type">"api"</span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last">What triggered the zoom</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>chart</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="module-common.Chart.html">Chart</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>xValueRange</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="module-common.html#~ValueRange">ValueRange</a></span>
 
 
 
@@ -3288,13 +3794,13 @@ A string containing horizontal and/or veritical placement hints.</value>
 
         <tr>
             
-                <td class="name"><code>yRange</code></td>
+                <td class="name"><code>yValueRange</code></td>
             
 
             <td class="type">
                 
                     
-<span class="param-type"><a href="module-common.html#~CoordRange">CoordRange</a></span>
+<span class="param-type"><a href="module-common.html#~ValueRange">ValueRange</a></span>
 
 
 
@@ -3381,66 +3887,6 @@ A string containing horizontal and/or veritical placement hints.</value>
         </tr>
 
     
-
-        <tr>
-            
-                <td class="name"><code>internal</code></td>
-            
-
-            <td class="type">
-                
-                    
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean">boolean</a></span>
-
-
-
-                
-            </td>
-
-            
-                <td class="attributes">
-                    
-
-                    
-                </td>
-            
-
-            
-
-            <td class="description last">Was the event triggered internally by pointer events</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>chart</code></td>
-            
-
-            <td class="type">
-                
-                    
-<span class="param-type"><a href="module-common.Chart.html">Chart</a></span>
-
-
-
-                
-            </td>
-
-            
-                <td class="attributes">
-                    
-
-                    
-                </td>
-            
-
-            
-
-            <td class="description last"></td>
-        </tr>
-
-    
     </tbody>
 </table>
 
@@ -3461,7 +3907,7 @@ A string containing horizontal and/or veritical placement hints.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line136">line 136</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line159">line 159</a>
         </value>
     
 </div>

@@ -34,9 +34,9 @@
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#beforeSetElement">beforeSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#afterSetElement">afterSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#doLayout">doLayout</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setData">setData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xCoordScale">xCoordScale</a></li>
@@ -44,16 +44,17 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xValueScale">xValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#makePath">makePath</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#addTooltip">addTooltip</a></li>
@@ -63,7 +64,6 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#afterRender">afterRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#render">render</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onTooltipFooter">onTooltipFooter</a></li>
@@ -88,9 +88,9 @@
 <li data-type="method" class="" style="display: none;"><a href="module-color.Color.html#light">light</a></li>
 <li data-type="method" class="static" style="display: none;"><a href="module-color.Color.html#.fromHex">fromHex</a></li></ul></li><li><a href="module-color.Gradient.html">Gradient</a><ul class='methods'><li data-type="method" class="" style="display: none;"><a href="module-color.Gradient.html#addColor">addColor</a></li>
 <li data-type="method" class="static" style="display: none;"><a href="module-color.Gradient.html#.fromObject">fromObject</a></li></ul></li><li><a href="module-color.LinearGradient.html">LinearGradient</a><ul class='methods'><li data-type="method" class="inherited overrides" style="display: none;"><a href="module-color.LinearGradient.html#addColor">addColor</a></li></ul></li><li><a href="module-common.Chart.html">Chart</a><ul class='methods'><li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#normalizeData">normalizeData</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setData">setData</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xCoordScale">xCoordScale</a></li>
@@ -99,16 +99,17 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#adjustScale">adjustScale</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#makePath">makePath</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#addTooltip">addTooltip</a></li>
@@ -118,7 +119,6 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#afterRender">afterRender</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#render">render</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onTooltipFooter">onTooltipFooter</a></li>
@@ -138,6 +138,7 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#doLayout">doLayout</a></li></ul></li><li><a href="module-line.LineChart.html">LineChart</a><ul class='methods'><li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#adjustScale">adjustScale</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#hideBrush">hideBrush</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#zoomToBrush">zoomToBrush</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#setBrush">setBrush</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#showBrush">showBrush</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#afterRender">afterRender</a></li>
@@ -148,9 +149,9 @@
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#afterSetElement">afterSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#doLayout">doLayout</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#normalizeData">normalizeData</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setData">setData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xCoordScale">xCoordScale</a></li>
@@ -158,15 +159,16 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xValueScale">xValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#makePath">makePath</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#addTooltip">addTooltip</a></li>
@@ -176,7 +178,6 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#render">render</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onTooltipFooter">onTooltipFooter</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#getColor">getColor</a></li>
@@ -215,10 +216,13 @@ import * as colorMod from './color.mjs';
  *
  * @event brush
  * @type {object}
- * @property {number} x1
- * @property {number} x2
- * @property {boolean} internal - Was the event triggered internally by pointer events
+ * @property {boolean} active
+ * @property {("pointer"|"snap"|"api")} source - What triggered the brush
  * @property {module:common.Chart} chart
+ * @property {number} [xValueStart]
+ * @property {number} [xValueEnd]
+ * @property {number} [xCoordStart]
+ * @property {number} [xCoordEnd]
  */
 
 /**
@@ -226,11 +230,20 @@ import * as colorMod from './color.mjs';
  * @property {boolean} [hidePoints] - Hide the data marker points on the line
  * @property {object} [brush] - Brush (i.e. selection) options
  * @property {boolean} [brush.disabled]
- * @property {"data"|"visual"} [brush.type="data"] - Brush selection will anchor to data or visual coordinates
+ * @property {("data"|"visual")} [brush.type="data"] - Customize the brush anchors during
+ *           pointer interaction
+ * @property {("data"|"visual"|null)} [brush.zoomType="data"] - Customize the zoom
+ *           type for pointer based brushing; set to null to disable zoom on brush finish
  * @property {boolean} [brush.showTooltip] - Allow showing tooltip when actively brushing
- * @property {boolean} [brush.disableZoom] - Disable auto-zoom when brush finishes
  * @property {boolean} [brush.clipMask] - Visually clip the brush selection to the data area
+ * @property {boolean} [brush.shared] - When this chart is part of a group of charts,
+ *                     pointer interactions can trigger a brush update for multiple chart
+ *                     instances who all have this property set to true.
  * @property {boolean} [brush.passive] - Do not allow pointer interaction
+ * @property {boolean} [brush.snap] - Snap the brush to the nearest data entries
+ * @property {number} [brush.handleWidth=8] - How wide to make the brush size handles
+ * @property {number} [brush.minPointerSpan=4] - How many pixels a pointer must move to satisfy
+ *           a new brush selection
  */
 
 /**
@@ -240,9 +253,9 @@ import * as colorMod from './color.mjs';
  * @typedef {object} LineChartSegment
  * @property {number} x - The left x data value to begin this segment at
  * @property {number} width - Width in data value units
- * @property {module:color~ColorParsable} [color] - Fill color or gradient for region
  * @property {number} [y=yMax] - The top y data value to begin the segment at
- * @property {number} [height=yMax-yMin] - Height in data value units
+ * @property {number} [height=y-yMin] - Height in data value units
+ * @property {module:color~ColorParsable} [color] - Fill color or gradient for region
  */
 
 /**
@@ -266,12 +279,16 @@ export class LineChart extends common.Chart {
         this.hidePoints = options.hidePoints;
         this.brush = options.brush ?? {};
         this.brush.type ??= 'data';
+        if (this.brush.zoomType === undefined) {
+            this.brush.zoomType = 'data';
+        }
+        this.brush.minPointerSpan ??= 4;
+        this.brush.handleWidth ??= 8;
         this.segments = [];
         this._segmentEls = new Map();
         this._segmentFills = new Map();
         this._gcQueue = [];
         this._brushState = {};
-        this.onPointerDownForBrush = this.onPointerDownForBrush.bind(this);
     }
 
     /**
@@ -290,9 +307,9 @@ export class LineChart extends common.Chart {
     }
 
     beforeSetElement(el) {
-        const old = this.el;
-        if (old) {
-            old.removeEventListener('pointerdown', this.onPointerDownForBrush);
+        if (this._brushListenerAborter) {
+            this._brushListenerAborter.abort();
+            this._brushListenerAborter = null;
         }
         el.classList.add('sc-linechart');
     }
@@ -417,7 +434,12 @@ export class LineChart extends common.Chart {
                     class: ['sc-brush-handle', 'sc-brush-end']
                 });
                 groupEl.append(this._brushHandleStartEl, this._brushHandleEndEl);
-                el.addEventListener('pointerdown', this.onPointerDownForBrush);
+                if (this._brushListenerAborter) {
+                    throw new Error('internal error');
+                }
+                this._brushListenerAborter = new AbortController();
+                const signal = this._brushListenerAborter.signal;
+                el.addEventListener('pointerdown', this.onPointerDownForBrush.bind(this), {signal});
             } else {
                 groupEl.classList.add('sc-passive');
             }
@@ -445,32 +467,30 @@ export class LineChart extends common.Chart {
         this._segmentFills.clear();
     }
 
-    adjustScale(manifest) {
-        super.adjustScale(manifest);
-        const data = manifest.data;
-        this._xMin ??= data[0].x;
-        this._xMax ??= data[data.length - 1].x;
-        if (this._xMax === this._xMin) {
-            this._xMin -= 0.5;
-            this._xMax += 0.5;
+    adjustScale(state) {
+        super.adjustScale(state);
+        if (state.xMax === state.xMin) {
+            state.xMin -= 0.5;
+            state.xMax += 0.5;
         }
-        if (this._yMax === this._yMin) {
-            this._yMin -= 0.5;
-            this._yMax += 0.5;
+        if (state.yMax === state.yMin) {
+            state.yMin -= 0.5;
+            state.yMax += 0.5;
         }
     }
 
-    doLayout(manifest, options) {
-        const layouts = this._renderBeforeLayout(manifest, options);
+    doLayout(state) {
+        const layouts = this._renderBeforeLayout(state);
         this._renderDoLayout(layouts);
         this._prevCoords = layouts.coords;
-        this._prevData = manifest.data;
+        this._prevData = state.renderData;
     }
 
-    _renderBeforeLayout({data}, {disableAnimation}) {
+    _renderBeforeLayout(state) {
+        const data = state.renderData;
         const coords = data.map(o => [this.xValueToCoord(o.x), this.yValueToCoord(o.y)]);
         let forceLayout = false;
-        if (!disableAnimation &amp;&amp; this._prevCoords) {
+        if (!state.disableAnimation &amp;&amp; this._prevCoords) {
             // We can use CSS to animate the transition but we have to use a little hack
             // because it only animates when the path has the same number (or more) points.
             if (this._prevCoords.length !== coords.length) {
@@ -555,7 +575,7 @@ export class LineChart extends common.Chart {
                     });
                     this._segmentEls.set(s, el);
                     segmentAdds.push({el});
-                    if (!disableAnimation &amp;&amp; this._prevCoords) {
+                    if (!state.disableAnimation &amp;&amp; this._prevCoords) {
                         forceLayout = true;
                     }
                 }
@@ -654,105 +674,102 @@ export class LineChart extends common.Chart {
      * Show the current brush
      */
     showBrush() {
-        const state = this._brushState;
-        if (state.visible) {
-            return;
-        }
         this._plotRegionEl.classList.add('sc-brush-visible');
-        state.visible = true;
     }
 
     /**
-     * Hide the current brush.  Any active pointer interaction will be cancelled.
+     * Hide the current brush
      */
     hideBrush() {
-        const state = this._brushState;
-        if (state.pointerAborter &amp;&amp; !state.pointerAborter.signal.aborted) {
-            state.pointerAborter.abort();
-        }
-        if (!state.visible) {
-            return;
-        }
         this._plotRegionEl.classList.remove('sc-brush-visible');
-        state.visible = false;
     }
 
     /**
      * Set the brush parameters.  I.e. Mark a selection on the chart.
-     * Will also show the brush if not currently visible.
      *
      * @param {object} options
-     * @param {"data"|"visual"} [options.type="data"] - Indicate what unit type the x1 and x2 options are
-     * @param {number} [options.x1] - Starting x value/coordinate
-     * @param {number} [options.x2] - Ending x value/coordinate
+     * @param {number} [options.xValueStart] - x axis starting data value
+     * @param {number} [options.xValueEnd] - x axis ending data value
+     * @param {number} [options.xCoordStart] - x axis starting coordinate
+     * @param {number} [options.xCoordEnd] - x axis ending coordinate
      */
     setBrush(options) {
-        this._establishBrushState();
-        this._setBrush(options);
-        if (this._brushState.x1 != null || this._brushState.x2 != null) {
+        this._setBrush(options, 'api');
+        if (this._brushState.active) {
             this.showBrush();
         } else {
             this.hideBrush();
         }
     }
 
-    _setBrush({x1, x2, type=this.brush.type, _internal=false}) {
+    _setBrush(options, source, _noUpdate) {
+        if (!source) {
+            throw new Error("missing source");
+        }
         const state = this._brushState;
-        if (x1 !== undefined) {
-            state.x1 = (type === this.brush.type || x1 === null) ? x1 :
-                type === 'data' ?
-                    this.xValueToCoord(x1) :
-                    this.xCoordToValue(x1);
-        } else if (state.x1 == null) {
-            throw new Error('missing x1 state');
-        }
-        if (x2 !== undefined) {
-            state.x2 = (type === this.brush.type || x2 === null) ? x2 :
-                type === 'data' ?
-                    this.xValueToCoord(x2) :
-                    this.xCoordToValue(x2);
-        } else if (state.x2 == null) {
-            throw new Error('missing x2 state');
-        }
         cancelAnimationFrame(state.updateBrushAnimFrame);
-        state.updateBrushAnimFrame = requestAnimationFrame(() => this._updateBrush());
-        queueMicrotask(() => this.dispatchEvent(new CustomEvent('brush', {
-            detail: {
-                x1: state.x1,
-                x2: state.x2,
-                type: this.brush.type,
-                internal: _internal,
-                chart: this,
+        if (options == null) {
+            state.active = false;
+            state.xValueStart = state.xValueEnd = null;
+            state.xCoordStart = state.xCoordEnd = null;
+        } else {
+            const {xValueStart, xValueEnd, xCoordStart, xCoordEnd} = options;
+            if (xValueStart != null) {
+                state.xValueStart = xValueStart;
+                state.xCoordStart = null;
+            } else if (xCoordStart != null) {
+                state.xCoordStart = xCoordStart;
+                state.xValueStart = null;
             }
-        })));
+            if (xValueEnd != null) {
+                state.xValueEnd = xValueEnd;
+                state.xCoordEnd = null;
+            } else if (xCoordEnd != null) {
+                state.xCoordEnd = xCoordEnd;
+                state.xValueEnd = null;
+            }
+            if ((state.xCoordStart == null &amp;&amp; state.xValueStart == null) ||
+                (state.xCoordEnd == null &amp;&amp; state.xValueEnd == null)) {
+                throw new Error('incomplete brush range');
+            }
+            state.active = true;
+            if (!_noUpdate) {
+                state.updateBrushAnimFrame = requestAnimationFrame(() => this._updateBrush());
+            }
+        }
+        const ev = new CustomEvent('brush', {
+            detail: {
+                active: state.active,
+                source,
+                chart: this,
+                xValueStart: state.xValueStart,
+                xValueEnd: state.xValueEnd,
+                xCoordStart: state.xCoordStart,
+                xCoordEnd: state.xCoordEnd,
+            }
+        });
+        queueMicrotask(() => this.dispatchEvent(ev));
     }
 
     onPointerDownForBrush(ev) {
-        const state = this._establishBrushState();
-        if (state.active) {
+        if (this._brushState.pointerEvent) {
             return;
         }
-        const xCoord = (ev.pageX - state.chartOffsets[0]) * this.devicePixelRatio;
-        const yCoord = (ev.pageY - state.chartOffsets[1]) * this.devicePixelRatio;
-        if (xCoord &lt; this._plotBox[3] || xCoord > this._plotBox[1] ||
-            yCoord &lt; this._plotBox[0] || yCoord > this._plotBox[2]) {
+        const chartRect = this.el.getBoundingClientRect();
+        const chartOffsets = [chartRect.x + scrollX, chartRect.y + scrollY];
+        const xInitial = (ev.pageX - chartOffsets[0]) * this.devicePixelRatio;
+        const yInitial = (ev.pageY - chartOffsets[1]) * this.devicePixelRatio;
+        let xMoved = xInitial;
+        let yMoved = yInitial;
+        if (xInitial &lt; this._plotBox[3] || xInitial > this._plotBox[1] ||
+            yInitial &lt; this._plotBox[0] || yInitial > this._plotBox[2]) {
             return;
         }
-        const charts = this.brush.shared ? this.getAllCharts()
-            .filter(x => x.brush &amp;&amp; x.brush.shared) : [this];
-        for (const x of charts) {
-            x._establishBrushState({active: true});
-        }
+        ev.preventDefault();
+        const pointerId = ev.pointerId;
+        const pointerAborter = new AbortController();
+        const signal = pointerAborter.signal;
         const suspendedTooltips = [];
-        if (!this.brush.showTooltip) {
-            const root = this.parent ?? this;
-            for (const view of root._tooltipViews.values()) {
-                if (view.options.pointerEvents) {
-                    this._suspendTooltipView(view);
-                    suspendedTooltips.push(view);
-                }
-            }
-        }
         this.el.classList.add('sc-brushing');
         let handle;
         let isNew;
@@ -768,150 +785,226 @@ export class LineChart extends common.Chart {
                 isNew = !ev.target.classList.contains('sc-brush-end');
             }
         }
+        const charts = this.brush.shared ?
+            this.getAllCharts().filter(x => x.brush &amp;&amp; x.brush.shared) :
+            [this];
         for (const chart of charts) {
             const s = chart._brushState;
-            s.handle = handle;
-            s.xAnchor = xCoord;
+            if (s.pointerEvent) {
+                console.error("Internal Error: Unexpected pointer event on chart brush state");
+                continue;
+            }
+            s.pointerEvent = ev;
+            s.interacting = false;
+            const init = {};
             if (isNew) {
-                // Reset brush to 0 width on our pointer position
-                s.x1 = s.x2 = (chart.brush.type === 'data' ? chart.xCoordToValue(xCoord) : xCoord);
+                if (chart.brush.type === 'data') {
+                    init.xValueStart = chart.xCoordToValue(xInitial);
+                } else if (chart.brush.type === 'visual') {
+                    init.xCoordStart = xInitial;
+                } else {
+                    throw new Error('invalid brush type');
+                }
             }
-            // While brushing with an active pointer our brush is always visual...
-            if (chart.brush.type === 'data') {
-                s.pointerX1 = chart.xValueToCoord(s.x1);
-                s.pointerX2 = chart.xValueToCoord(s.x2);
-            } else {
-                s.pointerX1 = s.x1;
-                s.pointerX2 = s.x2;
+            // To handle smooth brushing during live data updates, convert the active handle(s) to
+            // visual coordinate schemes.  The underlying brush type is still honored once the brush
+            // finishes or for unaffected handles.
+            if (handle === 'end') {
+                init.xCoordEnd = xInitial;
+            } else if (handle === 'start') {
+                init.xCoordStart = xInitial;
+            } else if (handle === '*') {
+                init.xCoordStart = s.xCoordStart ?? chart.xValueToCoord(s.xValueStart);
+                init.xCoordEnd = s.xCoordEnd ?? chart.xValueToCoord(s.xValueEnd);
             }
-            if (handle === 'start') {
-                s.pointerX1 = xCoord;
-            } else if (handle === 'end') {
-                s.pointerX2 = xCoord;
-            }
+            chart._setBrush(init, 'pointer');
+            chart.showBrush();
         }
-        const pointerAborter = state.pointerAborter = new AbortController();
-        const signal = pointerAborter.signal;
-        signal.addEventListener('abort', () => {
+        signal.addEventListener('abort', ev => {
             this.el.classList.remove('sc-brushing', 'sc-sizing', 'sc-moving');
-            const hide = state.x1 === state.x2;
+            const reset = signal.reason !== 'pointerup' || !this._brushState.interacting;
             for (const chart of charts) {
                 const s = chart._brushState;
-                s.active = false;
-                if (!chart.brush.disableZoom) {
+                s.pointerEvent = null;
+                if (reset) {
                     chart.hideBrush();
-                    if (hide) {
-                        chart.setZoom();
-                    } else {
-                        const xMin = s.x2 > s.x1 ? s.x1 : s.x2;
-                        const xMax = s.x1 &lt; s.x2 ? s.x2 : s.x1;
-                        if (chart.brush.type === 'data') {
-                            chart.setZoom({xRange: [xMin, xMax], type: 'data', _internal: true});
-                        } else if (chart.brush.type === 'visual') {
-                            const scale = [1, 1];
-                            const translate = [0, 0];
-                            if (chart._zoomState.active &amp;&amp; chart._zoomState.type === 'visual') {
-                                if (chart._zoomState.scale) {
-                                    scale[0] = chart._zoomState.scale[0];
-                                    scale[1] = chart._zoomState.scale[1];
-                                }
-                                if (chart._zoomState.translate) {
-                                    translate[0] = chart._zoomState.translate[0];
-                                    translate[1] = chart._zoomState.translate[1];
-                                }
-                            }
-                            // Translate is always in pre-scaled coordinates coordinates..
-                            translate[0] += (xMin - chart._plotBox[3]) / scale[0];
-                            scale[0] *= this._plotWidth / (xMax - xMin);
-                            chart.setZoom({scale, translate, type: 'visual', _internal: true});
-                        } else {
-                            throw new TypeError("invalid brush type");
-                        }
+                    chart._setBrush(null, 'pointer');
+                    if (chart.brush.zoomType !== null) {
+                        chart._setZoom(null, 'brush');
                     }
-                } else if (hide) {
-                    chart.hideBrush();
-                }
-                if (hide) {
-                    chart._setBrush({
-                        x1: null,
-                        x2: null,
-                        _internal: true
-                    });
+                } else {
+                    // Convert coordinate scheme to users preference
+                    const brush = {};
+                    if (chart.brush.type === 'data') {
+                        if (chart.brush.snap) {
+                            brush.xValueStart = s.xValueStart != null ?
+                                chart.findNearestFromXValue(s.xValueStart)?.x :
+                                chart.findNearestFromXCoord(s.xCoordStart)?.x;
+                            brush.xValueEnd = s.xValueEnd != null ?
+                                chart.findNearestFromXValue(s.xValueEnd)?.x :
+                                chart.findNearestFromXCoord(s.xCoordEnd)?.x;
+                        } else {
+                            brush.xValueStart = s.xValueStart ?? chart.xCoordToValue(s.xCoordStart);
+                            brush.xValueEnd = s.xValueEnd ?? chart.xCoordToValue(s.xCoordEnd);
+                        }
+                    } else {
+                        brush.xCoordStart = s.xCoordStart ?? chart.xValueToCoord(s.xValueStart);
+                        brush.xCoordEnd = s.xCoordEnd ?? chart.xValueToCoord(s.xValueEnd);
+                    }
+                    chart._setBrush(brush, 'pointer');
+                    if (chart.brush.zoomType !== null) {
+                        chart.hideBrush();
+                        chart.zoomToBrush();
+                    }
                 }
             }
             for (const x of suspendedTooltips) {
                 this._resumeTooltipView(x);
             }
         });
-        // Cancel-esc pointer events are sloppy and unreliable (proven).  Kitchen sink...
-        addEventListener('pointercancel', () => pointerAborter.abort(), {signal});
-        addEventListener('pointerup', () => pointerAborter.abort(), {signal});
-        addEventListener('pointermove', ev => {
-            const xCoord = (ev.pageX - state.chartOffsets[0]) * this.devicePixelRatio;
-            for (let i = 0; i &lt; charts.length; i++) {
-                const chart = charts[i];
-                const s = chart._brushState;
-                if (s.handle === '*') {
-                    const minX = Math.min(s.pointerX1, s.pointerX2);
-                    const maxX = Math.max(s.pointerX1, s.pointerX2);
-                    let d = xCoord - s.xAnchor;
-                    if (d &lt; 0) {
-                        if (minX + d &lt; chart._plotBox[3]) {
-                            d = chart._plotBox[3] - minX;
-                        }
-                    } else if (maxX + d > chart._plotBox[1]) {
-                        d = chart._plotBox[1] - maxX;
-                    }
-                    s.pointerX1 += d;
-                    s.pointerX2 += d;
-                    s.xAnchor += d;
-                } else {
-                    const boundXCoord = Math.max(chart._plotBox[3], Math.min(chart._plotBox[1], xCoord));
-                    if (s.handle === 'start') {
-                        s.pointerX1 = boundXCoord;
-                    } else {
-                        s.pointerX2 = boundXCoord;
-                    }
-                }
-                chart._setBrush({
-                    x1: s.handle !== 'end' ? s.pointerX1 : undefined,
-                    x2: s.handle !== 'start' ? s.pointerX2 : undefined,
-                    type: 'visual',
-                    _internal: true
-                });
+        addEventListener('pointercancel', ev => {
+            if (ev.pointerId === pointerId) {
+                pointerAborter.abort('pointercancel');
             }
         }, {signal});
-        for (const chart of charts) {
-            const s = chart._brushState;
-            chart._setBrush({
-                x1: s.pointerX1,
-                x2: s.pointerX2,
-                type: 'visual',
-                _internal: true
-            });
-            chart.showBrush();
-        }
+        addEventListener('pointerup', ev => {
+            if (ev.pointerId !== pointerId) {
+                return;
+            }
+            pointerAborter.abort('pointerup');
+        }, {signal});
+        addEventListener('pointermove', ev => {
+            if (ev.pointerId !== pointerId) {
+                return;
+            }
+            const xCoord = (ev.pageX - chartOffsets[0]) * this.devicePixelRatio;
+            const yCoord = (ev.pageY - chartOffsets[1]) * this.devicePixelRatio;
+            const xDelta = xCoord - xMoved;
+            xMoved = xCoord;
+            yMoved = yCoord;
+            if (!this._brushState.interacting) {
+                const distance = Math.hypot(xMoved - xInitial, yMoved - yInitial);
+                this._brushState.interacting = distance > this.brush.minPointerSpan * this.devicePixelRatio;
+                if (this._brushState.interacting &amp;&amp; !this.brush.showTooltip) {
+                    const root = this.parent ?? this;
+                    for (const view of root._tooltipViews) {
+                        if (view.options.pointerEvents) {
+                            this._suspendTooltipView(view, 'brush');
+                            suspendedTooltips.push(view);
+                        }
+                    }
+                }
+            }
+            for (let i = 0; i &lt; charts.length; i++) {
+                const chart = charts[i];
+                const state = chart._brushState;
+                const move = {};
+                if (handle === '*') {
+                    let x1 = state.xCoordStart;
+                    let x2 = state.xCoordEnd;
+                    if (x1 > x2) {
+                        ({0: x2, 1: x1} = [x1, x2]);
+                    }
+                    let d = xDelta;
+                    if (d &lt; 0) {
+                        if (x1 + d &lt; chart._plotBox[3]) {
+                            d = chart._plotBox[3] - x1;
+                        }
+                    } else if (x2 + d > chart._plotBox[1]) {
+                        d = chart._plotBox[1] - x2;
+                    }
+                    move.xCoordStart = state.xCoordStart + d;
+                    move.xCoordEnd = state.xCoordEnd + d;
+                } else {
+                    const boundXCoord = Math.max(chart._plotBox[3], Math.min(chart._plotBox[1], xCoord));
+                    if (handle === 'start') {
+                        move.xCoordStart = boundXCoord;
+                        if (state.xCoordEnd != null) {
+                            move.xCoordEnd = state.xCoordEnd;
+                        } else {
+                            move.xValueEnd = state.xValueEnd;
+                        }
+                    } else {
+                        move.xCoordEnd = boundXCoord;
+                        if (state.xCoordStart != null) {
+                            move.xCoordStart = state.xCoordStart;
+                        } else {
+                            move.xValueStart = state.xValueStart;
+                        }
+                    }
+                }
+                if (chart.brush.snap) {
+                    const xValueStart = move.xCoordStart != null ?
+                        chart.findNearestFromXCoord(move.xCoordStart)?.x :
+                        chart.findNearestFromXValue(move.xValueStart)?.x;
+                    const xValueEnd = move.xCoordEnd != null ?
+                        chart.findNearestFromXCoord(move.xCoordEnd)?.x :
+                        chart.findNearestFromXValue(move.xValueEnd)?.x;
+                    if (!Number.isFinite(xValueStart) || !Number.isFinite(xValueEnd)) {
+                        debugger; // XXX
+                        console.warn('brush is invalid after snap (possibly missing/bad data)');
+                        continue;
+                    }
+                    if (move.xCoordStart != null) {
+                        move.xCoordStart = chart.xValueToCoord(xValueStart);
+                    } else if (move.xValueStart != null) {
+                        move.xValueStart = xValueStart;
+                    }
+                    if (move.xCoordEnd != null) {
+                        move.xCoordEnd = chart.xValueToCoord(xValueEnd);
+                    } else if (move.xValueEnd != null) {
+                        move.xValueEnd = xValueEnd;
+                    }
+                }
+                chart._setBrush(move, 'pointer');
+            }
+        }, {signal});
     }
 
     _updateBrush() {
-        let {x1, x2} = this._brushState;
-        if (x1 == null || x2 == null) {
-            return;
+        const state = this._brushState;
+        let x1 = state.xCoordStart ??
+            (state.xValueStart != null ? this.xValueToCoord(state.xValueStart) : null);
+        let x2 = state.xCoordEnd ??
+            (state.xValueEnd != null ? this.xValueToCoord(state.xValueEnd) : null);
+        if (this.brush.snap &amp;&amp; x1 != null &amp;&amp; x2 != null) {
+            const snapValueStart = this.findNearestFromXCoord(x1)?.x;
+            const snapValueEnd = this.findNearestFromXCoord(x2)?.x;
+            const snapCoordStart = snapValueStart != null ? this.xValueToCoord(snapValueStart) : null;
+            const snapCoordEnd = snapValueEnd != null ? this.xValueToCoord(snapValueEnd) : null;
+            let snapped;
+            if (!Number.isFinite(snapCoordStart) || !Number.isFinite(snapCoordEnd)) {
+                return;  // unlikely
+            }
+            if (snapCoordStart !== x1) {
+                snapped = true;
+            }
+            if (snapCoordEnd !== x2) {
+                snapped = true;
+            }
+            x1 = snapCoordStart;
+            x2 = snapCoordEnd;
+            if (snapped) {
+                const brush = {};
+                if (state.xCoordStart != null) {
+                    brush.xCoordStart = snapCoordStart;
+                } else if (state.xValueStart != null) {
+                    brush.xValueStart = snapValueStart;
+                }
+                if (state.xCoordEnd != null) {
+                    brush.xCoordEnd = snapCoordEnd;
+                } else if (state.xValueEnd != null) {
+                    brush.xValueEnd = snapValueEnd;
+                }
+                this._setBrush(brush, 'snap', /*noUpdate*/ true);
+            }
         }
-        if (this.brush.type === 'data') {
-            x1 = this.xValueToCoord(x1);
-            x2 = this.xValueToCoord(x2);
-        }
-        if (this.brush.snap) {
-            x1 = this.xValueToCoord(this.findNearestFromXCoord(x1)?.x);
-            x2 = this.xValueToCoord(this.findNearestFromXCoord(x2)?.x);
-        }
-        if (x1 === null || x2 === null || isNaN(x1) || isNaN(x2)) {
+        if (!Number.isFinite(x1) || !Number.isFinite(x2)) {
             return;
         }
         const reversed = x1 > x2;
         if (reversed) {
-            [x1, x2] = [x2, x1];
+            ({0: x2, 1: x1} = [x1, x2]);
         }
         if (x1 &lt; this._plotBox[3]) {
             x1 = this._plotBox[3];
@@ -925,7 +1018,7 @@ export class LineChart extends common.Chart {
         }
         const top = this._plotBox[0];
         const height = this._plotBox[2] - top;
-        const handleWidth = Math.max(1, Math.min(this.brush.handleWidth ?? 4, x2 - x1));
+        const handleWidth = Math.max(1, Math.min(this.brush.handleWidth, x2 - x1));
         this._brushMaskEl.setAttribute('height', height);
         this._brushMaskEl.setAttribute('width', x2 - x1);
         this._brushMaskEl.setAttribute('y', top);
@@ -942,31 +1035,55 @@ export class LineChart extends common.Chart {
         }
     }
 
-    _establishBrushState(extra) {
-        const chartRect = this.el.getBoundingClientRect();
-        Object.assign(this._brushState, {
-            chartOffsets: [chartRect.x + scrollX, chartRect.y + scrollY],
-        }, extra);
-        return this._brushState;
+    /**
+     * Zoom to the current brush range
+     */
+    zoomToBrush() {
+        const bs = this._brushState;
+        let x1 = bs.xCoordStart ?? (bs.xValueStart != null ? this.xValueToCoord(bs.xValueStart) : null);
+        let x2 = bs.xCoordEnd ?? (bs.xValueEnd != null ? this.xValueToCoord(bs.xValueEnd) : null);
+        if (!Number.isFinite(x1) || !Number.isFinite(x2)) {
+            throw new Error('no valid brush to zoom to');
+        }
+        if (x1 > x2) {
+            ({0: x2, 1: x1} = [x1, x2]);
+        }
+        const zoomType = this.brush.zoomType;
+        const zoom = {};
+        if (zoomType === 'data') {
+            zoom.xValueRange = [this.xCoordToValue(x1), this.xCoordToValue(x2)];
+        } else if (zoomType === 'visual') {
+            let scale = 1;
+            const translate = [0, 0];
+            if (this._zoomState.active) {
+                if (this._zoomState.scale) {
+                    scale = this._zoomState.scale;
+                }
+                if (this._zoomState.translate) {
+                    ({0: translate[0], 1: translate[1]} = this._zoomState.translate);
+                }
+            }
+            // Translate is always in pre-scaled coordinates..
+            translate[0] += (x1 - this._plotBox[3]) / scale;
+            scale *= this._plotWidth / (x2 - x1);
+            zoom.scale = scale;
+            zoom.translate = translate;
+        } else {
+            throw new TypeError("invalid brush type");
+        }
+        this._setZoom(zoom, 'brush');
     }
 
     afterRender(...args) {
         super.afterRender(...args);
         if (this._brushState.active) {
-            this._setBrush({
-                x1: this._brushState.handle !== 'end' ? this._brushState.pointerX1 : undefined,
-                x2: this._brushState.handle !== 'start' ? this._brushState.pointerX2 : undefined,
-                type: 'visual',
-                _internal: true
-            });
-        } else if (this._brushState.visible) {
             this._updateBrush();
         }
     }
 
     adjustSize(...args) {
         super.adjustSize(...args);
-        if (this._brushState.visible) {
+        if (this._brushState.active) {
             this._updateBrush();
         }
     }

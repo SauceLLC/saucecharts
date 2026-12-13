@@ -34,9 +34,9 @@
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#beforeSetElement">beforeSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#afterSetElement">afterSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#doLayout">doLayout</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setData">setData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xCoordScale">xCoordScale</a></li>
@@ -44,16 +44,17 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xValueScale">xValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#makePath">makePath</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#addTooltip">addTooltip</a></li>
@@ -63,7 +64,6 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#afterRender">afterRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#render">render</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onTooltipFooter">onTooltipFooter</a></li>
@@ -88,9 +88,9 @@
 <li data-type="method" class="" style="display: none;"><a href="module-color.Color.html#light">light</a></li>
 <li data-type="method" class="static" style="display: none;"><a href="module-color.Color.html#.fromHex">fromHex</a></li></ul></li><li><a href="module-color.Gradient.html">Gradient</a><ul class='methods'><li data-type="method" class="" style="display: none;"><a href="module-color.Gradient.html#addColor">addColor</a></li>
 <li data-type="method" class="static" style="display: none;"><a href="module-color.Gradient.html#.fromObject">fromObject</a></li></ul></li><li><a href="module-color.LinearGradient.html">LinearGradient</a><ul class='methods'><li data-type="method" class="inherited overrides" style="display: none;"><a href="module-color.LinearGradient.html#addColor">addColor</a></li></ul></li><li><a href="module-common.Chart.html">Chart</a><ul class='methods'><li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#normalizeData">normalizeData</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setData">setData</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xCoordScale">xCoordScale</a></li>
@@ -99,16 +99,17 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#adjustScale">adjustScale</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#makePath">makePath</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#addTooltip">addTooltip</a></li>
@@ -118,7 +119,6 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#afterRender">afterRender</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#render">render</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onTooltipFooter">onTooltipFooter</a></li>
@@ -138,6 +138,7 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#doLayout">doLayout</a></li></ul></li><li><a href="module-line.LineChart.html">LineChart</a><ul class='methods'><li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#adjustScale">adjustScale</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#hideBrush">hideBrush</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#zoomToBrush">zoomToBrush</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#setBrush">setBrush</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#showBrush">showBrush</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#afterRender">afterRender</a></li>
@@ -148,9 +149,9 @@
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#afterSetElement">afterSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#doLayout">doLayout</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#normalizeData">normalizeData</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setData">setData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xCoordScale">xCoordScale</a></li>
@@ -158,15 +159,16 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xValueScale">xValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#makePath">makePath</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#addTooltip">addTooltip</a></li>
@@ -176,7 +178,6 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#render">render</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onTooltipFooter">onTooltipFooter</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#getColor">getColor</a></li>
@@ -472,7 +473,53 @@
                 </td>
             
 
-            <td class="description last">Brush selection will anchor to data or visual coordinates</td>
+            <td class="description last">Customize the brush anchors during
+          pointer interaction</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>zoomType</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type">"data"</span>
+|
+
+<span class="param-type">"visual"</span>
+|
+
+<span class="param-type">null</span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    <code>"data"</code>
+                
+                </td>
+            
+
+            <td class="description last">Customize the zoom
+          type for pointer based brushing; set to null to disable zoom on brush finish</td>
         </tr>
 
     
@@ -515,42 +562,6 @@
 
         <tr>
             
-                <td class="name"><code>disableZoom</code></td>
-            
-
-            <td class="type">
-                
-                    
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean">boolean</a></span>
-
-
-
-                
-            </td>
-
-            
-                <td class="attributes">
-                    
-                        &lt;optional&gt;
-                    
-
-                    
-                </td>
-            
-
-            
-                <td class="default">
-                
-                </td>
-            
-
-            <td class="description last">Disable auto-zoom when brush finishes</td>
-        </tr>
-
-    
-
-        <tr>
-            
                 <td class="name"><code>clipMask</code></td>
             
 
@@ -581,6 +592,44 @@
             
 
             <td class="description last">Visually clip the brush selection to the data area</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>shared</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean">boolean</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
+            
+
+            <td class="description last">When this chart is part of a group of charts,
+                    pointer interactions can trigger a brush update for multiple chart
+                    instances who all have this property set to true.</td>
         </tr>
 
     
@@ -620,6 +669,119 @@
         </tr>
 
     
+
+        <tr>
+            
+                <td class="name"><code>snap</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean">boolean</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
+            
+
+            <td class="description last">Snap the brush to the nearest data entries</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>handleWidth</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    <code>8</code>
+                
+                </td>
+            
+
+            <td class="description last">How wide to make the brush size handles</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>minPointerSpan</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    <code>4</code>
+                
+                </td>
+            
+
+            <td class="description last">How many pixels a pointer must move to satisfy
+          a new brush selection</td>
+        </tr>
+
+    
     </tbody>
 </table>
 
@@ -647,7 +809,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="line.mjs.html">line.mjs</a>, <a href="line.mjs.html#line19">line 19</a>
+            <a href="line.mjs.html">line.mjs</a>, <a href="line.mjs.html#line22">line 22</a>
         </value>
     
 </div>
@@ -803,42 +965,6 @@ line chart.</value>
 
         <tr>
             
-                <td class="name"><code>color</code></td>
-            
-
-            <td class="type">
-                
-                    
-<span class="param-type"><a href="module-color.html#~ColorParsable">ColorParsable</a></span>
-
-
-
-                
-            </td>
-
-            
-                <td class="attributes">
-                    
-                        &lt;optional&gt;
-                    
-
-                    
-                </td>
-            
-
-            
-                <td class="default">
-                
-                </td>
-            
-
-            <td class="description last">Fill color or gradient for region</td>
-        </tr>
-
-    
-
-        <tr>
-            
                 <td class="name"><code>y</code></td>
             
 
@@ -903,12 +1029,48 @@ line chart.</value>
             
                 <td class="default">
                 
-                    <code>yMax-yMin</code>
+                    <code>y-yMin</code>
                 
                 </td>
             
 
             <td class="description last">Height in data value units</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>color</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="module-color.html#~ColorParsable">ColorParsable</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
+            
+
+            <td class="description last">Fill color or gradient for region</td>
         </tr>
 
     
@@ -932,7 +1094,7 @@ line chart.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="line.mjs.html">line.mjs</a>, <a href="line.mjs.html#line31">line 31</a>
+            <a href="line.mjs.html">line.mjs</a>, <a href="line.mjs.html#line43">line 43</a>
         </value>
     
 </div>
@@ -1014,6 +1176,8 @@ line chart.</value>
         
         <th class="type">Type</th>
         
+            <th class="attributes"></th>
+        
         
         <th class="description last">Description</th>
     </tr>
@@ -1024,55 +1188,7 @@ line chart.</value>
 
         <tr>
             
-                <td class="name"><code>x1</code></td>
-            
-
-            <td class="type">
-                
-                    
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
-
-
-
-                
-            </td>
-
-            
-
-            
-
-            <td class="description last"></td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>x2</code></td>
-            
-
-            <td class="type">
-                
-                    
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
-
-
-
-                
-            </td>
-
-            
-
-            
-
-            <td class="description last"></td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>internal</code></td>
+                <td class="name"><code>active</code></td>
             
 
             <td class="type">
@@ -1086,10 +1202,52 @@ line chart.</value>
             </td>
 
             
+                <td class="attributes">
+                    
+
+                    
+                </td>
+            
 
             
 
-            <td class="description last">Was the event triggered internally by pointer events</td>
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>source</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type">"pointer"</span>
+|
+
+<span class="param-type">"snap"</span>
+|
+
+<span class="param-type">"api"</span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last">What triggered the brush</td>
         </tr>
 
     
@@ -1109,6 +1267,140 @@ line chart.</value>
                 
             </td>
 
+            
+                <td class="attributes">
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>xValueStart</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>xValueEnd</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>xCoordStart</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>xCoordEnd</code></td>
+            
+
+            <td class="type">
+                
+                    
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
+
+
+
+                
+            </td>
+
+            
+                <td class="attributes">
+                    
+                        &lt;optional&gt;
+                    
+
+                    
+                </td>
             
 
             

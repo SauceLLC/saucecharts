@@ -34,9 +34,9 @@
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#beforeSetElement">beforeSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#afterSetElement">afterSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-bar.BarChart.html#doLayout">doLayout</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setData">setData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xCoordScale">xCoordScale</a></li>
@@ -44,16 +44,17 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xValueScale">xValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#makePath">makePath</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#addTooltip">addTooltip</a></li>
@@ -63,7 +64,6 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#afterRender">afterRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#render">render</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-bar.BarChart.html#onTooltipFooter">onTooltipFooter</a></li>
@@ -88,9 +88,9 @@
 <li data-type="method" class="" style="display: none;"><a href="module-color.Color.html#light">light</a></li>
 <li data-type="method" class="static" style="display: none;"><a href="module-color.Color.html#.fromHex">fromHex</a></li></ul></li><li><a href="module-color.Gradient.html">Gradient</a><ul class='methods'><li data-type="method" class="" style="display: none;"><a href="module-color.Gradient.html#addColor">addColor</a></li>
 <li data-type="method" class="static" style="display: none;"><a href="module-color.Gradient.html#.fromObject">fromObject</a></li></ul></li><li><a href="module-color.LinearGradient.html">LinearGradient</a><ul class='methods'><li data-type="method" class="inherited overrides" style="display: none;"><a href="module-color.LinearGradient.html#addColor">addColor</a></li></ul></li><li><a href="module-common.Chart.html">Chart</a><ul class='methods'><li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#normalizeData">normalizeData</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setData">setData</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xCoordScale">xCoordScale</a></li>
@@ -99,16 +99,17 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#adjustScale">adjustScale</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#makePath">makePath</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#addTooltip">addTooltip</a></li>
@@ -118,7 +119,6 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#afterRender">afterRender</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#render">render</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#onTooltipFooter">onTooltipFooter</a></li>
@@ -138,6 +138,7 @@
 <li data-type="method" class="" style="display: none;"><a href="module-common.Chart.html#doLayout">doLayout</a></li></ul></li><li><a href="module-line.LineChart.html">LineChart</a><ul class='methods'><li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#adjustScale">adjustScale</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#adjustSize">adjustSize</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#hideBrush">hideBrush</a></li>
+<li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#zoomToBrush">zoomToBrush</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#setBrush">setBrush</a></li>
 <li data-type="method" class="" style="display: none;"><a href="module-line.LineChart.html#showBrush">showBrush</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#afterRender">afterRender</a></li>
@@ -148,9 +149,9 @@
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#afterSetElement">afterSetElement</a></li>
 <li data-type="method" class="inherited overrides" style="display: none;"><a href="module-line.LineChart.html#doLayout">doLayout</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#normalizeData">normalizeData</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#emplaceRenderData">emplaceRenderData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setData">setData</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestFromXCoord">findNearestFromXCoord</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestIndexFromXCoord">findNearestIndexFromXCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xValueToCoord">xValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yValueToCoord">yValueToCoord</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xCoordScale">xCoordScale</a></li>
@@ -158,15 +159,16 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xValueScale">xValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yValueScale">yValueScale</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#isTooltipAvailable">isTooltipAvailable</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyRenderState">applyRenderState</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestFromXValue">findNearestFromXValue</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#findNearestIndexFromXValue">findNearestIndexFromXValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#xCoordToValue">xCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#yCoordToValue">yCoordToValue</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#isTooltipPointing">isTooltipPointing</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#makePath">makePath</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onAxisLabel">onAxisLabel</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyDataZoom">applyDataZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyVisualZoom">applyVisualZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#applyAnchorZoom">applyAnchorZoom</a></li>
+<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#getZoom">getZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setZoom">setZoom</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#setTooltipPosition">setTooltipPosition</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#addTooltip">addTooltip</a></li>
@@ -176,7 +178,6 @@
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#removeTooltip">removeTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#showTooltip">showTooltip</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onTooltipHeader">onTooltipHeader</a></li>
-<li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#beforeRender">beforeRender</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#render">render</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#onTooltipFooter">onTooltipFooter</a></li>
 <li data-type="method" class="inherited" style="display: none;"><a href="module-line.LineChart.html#getColor">getColor</a></li>
@@ -358,7 +359,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line305">line 305</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line328">line 328</a>
         </value>
     
 </div>
@@ -523,7 +524,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line394">line 394</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line417">line 417</a>
         </value>
     
 </div>
@@ -666,7 +667,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line403">line 403</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line426">line 426</a>
         </value>
     
 </div>
@@ -822,7 +823,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line416">line 416</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line439">line 439</a>
         </value>
     
 </div>
@@ -909,7 +910,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line458">line 458</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line481">line 481</a>
         </value>
     
 </div>
@@ -1049,7 +1050,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line627">line 627</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line650">line 650</a>
         </value>
     
 </div>
@@ -1136,7 +1137,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line736">line 736</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line759">line 759</a>
         </value>
     
 </div>
@@ -1223,7 +1224,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line741">line 741</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line764">line 764</a>
         </value>
     
 </div>
@@ -1313,7 +1314,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line748">line 748</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line771">line 771</a>
         </value>
     
 </div>
@@ -1469,7 +1470,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line759">line 759</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line782">line 782</a>
         </value>
     
 </div>
@@ -1556,7 +1557,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line780">line 780</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line803">line 803</a>
         </value>
     
 </div>
@@ -1744,7 +1745,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line791">line 791</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line814">line 814</a>
         </value>
     
 </div>
@@ -1834,7 +1835,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line882">line 882</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line901">line 901</a>
         </value>
     
 </div>
@@ -2054,7 +2055,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line927">line 927</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line946">line 946</a>
         </value>
     
 </div>
@@ -2297,7 +2298,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line994">line 994</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1015">line 1015</a>
         </value>
     
 </div>
@@ -2540,7 +2541,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1015">line 1015</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1036">line 1036</a>
         </value>
     
 </div>
@@ -2831,7 +2832,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1037">line 1037</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1058">line 1058</a>
         </value>
     
 </div>
@@ -2903,7 +2904,7 @@
 <div class="details">
     
         <key class="tag-description">Description:</key>
-        <value class="tag-description">Hide tooltip (if visible)</value>
+        <value class="tag-description">Hide tooltip</value>
     
 
 
@@ -3005,7 +3006,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1126">line 1126</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1153">line 1153</a>
         </value>
     
 </div>
@@ -3156,7 +3157,7 @@
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1148">line 1148</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1183">line 1183</a>
         </value>
     
 </div>
@@ -3207,7 +3208,7 @@
         <key class="tag-description">Description:</key>
         <value class="tag-description">Increment the tooltip's suspend reference count by 1.
 While the tooltip suspend reference count is > 0 the tooltip will not be
-available and thus won't be visible.</value>
+available and thus won't be active.</value>
     
 
 
@@ -3309,7 +3310,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1182">line 1182</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1221">line 1221</a>
         </value>
     
 </div>
@@ -3460,7 +3461,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1198">line 1198</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1240">line 1240</a>
         </value>
     
 </div>
@@ -3608,7 +3609,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1214">line 1214</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1255">line 1255</a>
         </value>
     
 </div>
@@ -3718,7 +3719,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1225">line 1225</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1266">line 1266</a>
         </value>
     
 </div>
@@ -3774,7 +3775,7 @@ available and thus won't be visible.</value>
                 
 <div class="section-wrap">
     
-        <h4 class="name" id="setTooltipPosition"><span class="type-signature"></span>setTooltipPosition<span class="signature">(options, id<span class="signature-attributes">opt</span>)</span><span class="type-signature"></span></h4>
+        <h4 class="name" id="setTooltipPosition"><span class="type-signature"></span>setTooltipPosition<span class="signature">(options)</span><span class="type-signature"></span></h4>
 
         
     
@@ -3827,9 +3828,6 @@ available and thus won't be visible.</value>
             
             <th class="type">Type</th>
             
-                
-                <th class="attributes"></th>
-            
             
             <th class="description last">Description</th>
         </tr>
@@ -3853,12 +3851,6 @@ available and thus won't be visible.</value>
                 </td>
 
                 
-                    <td class="attributes">
-                        
-                        
-                        
-                    </td>
-                
 
                 
 
@@ -3869,7 +3861,7 @@ available and thus won't be visible.</value>
             
                 <tr>
                     <td></td>
-                    <td colspan="3">
+                    <td colspan="2">
                         <h6>Properties</h6>
                         
 
@@ -3893,6 +3885,39 @@ available and thus won't be visible.</value>
     </thead>
 
     <tbody>
+        
+            <tr>
+                
+                    <td class="name"><code>id</code></td>
+                
+
+                <td class="type">
+                    
+                        
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string">string</a></span>
+
+
+
+                    
+                </td>
+
+                
+                    <td class="attributes">
+                        
+                            &lt;optional&gt;
+                        
+                        
+                        
+                    </td>
+                
+
+                
+
+                <td class="description last">
+                    ID of the tooltip to position
+                </td>
+            </tr>
+            </td>
         
             <tr>
                 
@@ -4000,39 +4025,6 @@ available and thus won't be visible.</value>
                 </tr>
             </td>
         
-            <tr>
-                
-                    <td class="name"><code>id</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string">string</a></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                            &lt;optional&gt;
-                        
-                        
-                        
-                    </td>
-                
-
-                
-
-                <td class="description last">
-                    ID of the tooltip to position
-                </td>
-            </tr>
-            </td>
-        
     </tbody>
 </table>
 
@@ -4055,7 +4047,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1276">line 1276</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1313">line 1313</a>
         </value>
     
 </div>
@@ -4142,7 +4134,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1305">line 1305</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1351">line 1351</a>
         </value>
     
 </div>
@@ -4175,7 +4167,7 @@ available and thus won't be visible.</value>
                 
 <div class="section-wrap">
     
-        <h4 class="name" id="findNearestFromXCoord"><span class="type-signature"></span>findNearestFromXCoord<span class="signature">(coord, data<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {<a href="module-common.html#~DataEntry">DataEntry</a>}</span></h4>
+        <h4 class="name" id="findNearestFromXCoord"><span class="type-signature"></span>findNearestFromXCoord<span class="signature">(coord)</span><span class="type-signature"> &rarr; {<a href="module-common.html#~DataEntry">DataEntry</a>|<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined">undefined</a>}</span></h4>
 
         
     
@@ -4228,12 +4220,6 @@ available and thus won't be visible.</value>
             
             <th class="type">Type</th>
             
-                
-                <th class="attributes"></th>
-            
-            
-                
-                <th class="default">Default</th>
             
             <th class="description last">Description</th>
         </tr>
@@ -4257,60 +4243,11 @@ available and thus won't be visible.</value>
                 </td>
 
                 
-                    <td class="attributes">
-                        
-                        
-                        
-                    </td>
-                
 
-                
-                    <td class="default">
-                        
-                    </td>
                 
 
                 <td class="description last">
                     X coord
-                </td>
-            </tr>
-            </td>
-        
-            <tr>
-                
-                    <td class="name"><code>data</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">Array</a>.&lt;DataEntry></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                            &lt;optional&gt;
-                        
-                        
-                        
-                    </td>
-                
-
-                
-                    <td class="default">
-                        
-                            <code>this._renderData</code>
-                        
-                    </td>
-                
-
-                <td class="description last">
-                    
                 </td>
             </tr>
             </td>
@@ -4337,7 +4274,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1524">line 1524</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1565">line 1565</a>
         </value>
     
 </div>
@@ -4372,6 +4309,9 @@ available and thus won't be visible.</value>
     <dd>
         
 <span class="param-type"><a href="module-common.html#~DataEntry">DataEntry</a></span>
+|
+
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined">undefined</a></span>
 
 
 
@@ -4389,7 +4329,7 @@ available and thus won't be visible.</value>
                 
 <div class="section-wrap">
     
-        <h4 class="name" id="findNearestFromXValue"><span class="type-signature"></span>findNearestFromXValue<span class="signature">(value, data<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {<a href="module-common.html#~DataEntry">DataEntry</a>}</span></h4>
+        <h4 class="name" id="findNearestFromXValue"><span class="type-signature"></span>findNearestFromXValue<span class="signature">(value)</span><span class="type-signature"> &rarr; {<a href="module-common.html#~DataEntry">DataEntry</a>|<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined">undefined</a>}</span></h4>
 
         
     
@@ -4442,12 +4382,6 @@ available and thus won't be visible.</value>
             
             <th class="type">Type</th>
             
-                
-                <th class="attributes"></th>
-            
-            
-                
-                <th class="default">Default</th>
             
             <th class="description last">Description</th>
         </tr>
@@ -4471,60 +4405,11 @@ available and thus won't be visible.</value>
                 </td>
 
                 
-                    <td class="attributes">
-                        
-                        
-                        
-                    </td>
-                
 
-                
-                    <td class="default">
-                        
-                    </td>
                 
 
                 <td class="description last">
                     X value
-                </td>
-            </tr>
-            </td>
-        
-            <tr>
-                
-                    <td class="name"><code>data</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">Array</a>.&lt;DataEntry></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                            &lt;optional&gt;
-                        
-                        
-                        
-                    </td>
-                
-
-                
-                    <td class="default">
-                        
-                            <code>this._renderData</code>
-                        
-                    </td>
-                
-
-                <td class="description last">
-                    
                 </td>
             </tr>
             </td>
@@ -4551,7 +4436,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1536">line 1536</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1575">line 1575</a>
         </value>
     
 </div>
@@ -4586,6 +4471,9 @@ available and thus won't be visible.</value>
     <dd>
         
 <span class="param-type"><a href="module-common.html#~DataEntry">DataEntry</a></span>
+|
+
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined">undefined</a></span>
 
 
 
@@ -4603,7 +4491,7 @@ available and thus won't be visible.</value>
                 
 <div class="section-wrap">
     
-        <h4 class="name" id="findNearestIndexFromXCoord"><span class="type-signature"></span>findNearestIndexFromXCoord<span class="signature">(coord, data<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a>}</span></h4>
+        <h4 class="name" id="setZoom"><span class="type-signature"></span>setZoom<span class="signature">(options<span class="signature-attributes">opt</span>)</span><span class="type-signature"></span></h4>
 
         
     
@@ -4617,9 +4505,6 @@ available and thus won't be visible.</value>
     
 
 <div class="details">
-    
-        <key class="tag-description">Description:</key>
-        <value class="tag-description">Binary search for nearest data index using an X coordinate</value>
     
 
 
@@ -4658,428 +4543,6 @@ available and thus won't be visible.</value>
             
                 
                 <th class="attributes"></th>
-            
-            
-                
-                <th class="default">Default</th>
-            
-            <th class="description last">Description</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        
-            <tr>
-                
-                    <td class="name"><code>coord</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                        
-                        
-                    </td>
-                
-
-                
-                    <td class="default">
-                        
-                    </td>
-                
-
-                <td class="description last">
-                    X coord
-                </td>
-            </tr>
-            </td>
-        
-            <tr>
-                
-                    <td class="name"><code>data</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">Array</a>.&lt;DataEntry></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                            &lt;optional&gt;
-                        
-                        
-                        
-                    </td>
-                
-
-                
-                    <td class="default">
-                        
-                            <code>this.normalizedData</code>
-                        
-                    </td>
-                
-
-                <td class="description last">
-                    
-                </td>
-            </tr>
-            </td>
-        
-    </tbody>
-</table>
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-        <key class="tag-source">Source:</key>
-        <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1548">line 1548</a>
-        </value>
-    
-</div>
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-        <h5 class="h5-returns">Returns:</h5>
-        
-                
-
-
-<dl class="param-type">
-    <dt>
-        Type
-    </dt>
-    <dd>
-        
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
-
-
-
-    </dd>
-</dl>
-
-        
-
-    
-</div>
-
-            </div>
-        
-            <div class="subsection-entry subsection-method">
-                
-<div class="section-wrap">
-    
-        <h4 class="name" id="findNearestIndexFromXValue"><span class="type-signature"></span>findNearestIndexFromXValue<span class="signature">(value, data<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a>}</span></h4>
-
-        
-    
-
-
-    
-
-
-    
-
-    
-
-<div class="details">
-    
-        <key class="tag-description">Description:</key>
-        <value class="tag-description">Binary search for nearest data index using an X value</value>
-    
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-        <h4 class="subsection-title">Parameters:</h4>
-        
-
-<table class="params">
-    
-    
-    <thead>
-        <tr>
-            
-                
-                <th class="name">Name</th>
-            
-            <th class="type">Type</th>
-            
-                
-                <th class="attributes"></th>
-            
-            
-                
-                <th class="default">Default</th>
-            
-            <th class="description last">Description</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        
-            <tr>
-                
-                    <td class="name"><code>value</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                        
-                        
-                    </td>
-                
-
-                
-                    <td class="default">
-                        
-                    </td>
-                
-
-                <td class="description last">
-                    X value
-                </td>
-            </tr>
-            </td>
-        
-            <tr>
-                
-                    <td class="name"><code>data</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">Array</a>.&lt;DataEntry></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                            &lt;optional&gt;
-                        
-                        
-                        
-                    </td>
-                
-
-                
-                    <td class="default">
-                        
-                            <code>this.normalizedData</code>
-                        
-                    </td>
-                
-
-                <td class="description last">
-                    
-                </td>
-            </tr>
-            </td>
-        
-    </tbody>
-</table>
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-        <key class="tag-source">Source:</key>
-        <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1559">line 1559</a>
-        </value>
-    
-</div>
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-        <h5 class="h5-returns">Returns:</h5>
-        
-                
-
-
-<dl class="param-type">
-    <dt>
-        Type
-    </dt>
-    <dd>
-        
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
-
-
-
-    </dd>
-</dl>
-
-        
-
-    
-</div>
-
-            </div>
-        
-            <div class="subsection-entry subsection-method">
-                
-<div class="section-wrap">
-    
-        <h4 class="name" id="setZoom"><span class="type-signature"></span>setZoom<span class="signature">(options)</span><span class="type-signature"></span></h4>
-
-        
-    
-
-
-    
-
-
-    
-
-    
-
-<div class="details">
-    
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-        <h4 class="subsection-title">Parameters:</h4>
-        
-
-<table class="params">
-    
-    
-    <thead>
-        <tr>
-            
-                
-                <th class="name">Name</th>
-            
-            <th class="type">Type</th>
             
             
             <th class="description last">Description</th>
@@ -5096,64 +4559,7 @@ available and thus won't be visible.</value>
                 <td class="type">
                     
                         
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object">object</a></span>
-
-
-
-                    
-                </td>
-
-                
-
-                
-
-                <td class="description last">
-                    
-                </td>
-            </tr>
-            
-                <tr>
-                    <td></td>
-                    <td colspan="2">
-                        <h6>Properties</h6>
-                        
-
-<table class="params">
-    
-    
-    <thead>
-        <tr>
-            
-                
-                <th class="name">Name</th>
-            
-            <th class="type">Type</th>
-            
-                
-                <th class="attributes"></th>
-            
-            
-                
-                <th class="default">Default</th>
-            
-            <th class="description last">Description</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        
-            <tr>
-                
-                    <td class="name"><code>type</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type">"data"</span>
-|
-
-<span class="param-type">"visual"</span>
+<span class="param-type"><a href="module-common.html#~ZoomOptions">ZoomOptions</a></span>
 
 
 
@@ -5171,173 +4577,11 @@ available and thus won't be visible.</value>
                 
 
                 
-                    <td class="default">
-                        
-                            <code>"data"</code>
-                        
-                    </td>
-                
 
                 <td class="description last">
-                    What coordinate scheme to use and how to keep this
-                                                   zoom anchored when data is updated
+                    Set chart zoom or clear it with empty/null/undefined
                 </td>
             </tr>
-            </td>
-        
-            <tr>
-                
-                    <td class="name"><code>xRange</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="module-common.html#~CoordRange">CoordRange</a></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                            &lt;optional&gt;
-                        
-                        
-                        
-                    </td>
-                
-
-                
-                    <td class="default">
-                        
-                    </td>
-                
-
-                <td class="description last">
-                    x axis coordinates (type=data only)
-                </td>
-            </tr>
-            </td>
-        
-            <tr>
-                
-                    <td class="name"><code>yRange</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="module-common.html#~CoordRange">CoordRange</a></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                            &lt;optional&gt;
-                        
-                        
-                        
-                    </td>
-                
-
-                
-                    <td class="default">
-                        
-                    </td>
-                
-
-                <td class="description last">
-                    y axis coordinates (type=data only)
-                </td>
-            </tr>
-            </td>
-        
-            <tr>
-                
-                    <td class="name"><code>translate</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="module-common.html#~CoordTuple">CoordTuple</a></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                            &lt;optional&gt;
-                        
-                        
-                        
-                    </td>
-                
-
-                
-                    <td class="default">
-                        
-                    </td>
-                
-
-                <td class="description last">
-                    [x, y] coordinate offsets (type=visual only)
-                </td>
-            </tr>
-            </td>
-        
-            <tr>
-                
-                    <td class="name"><code>scale</code></td>
-                
-
-                <td class="type">
-                    
-                        
-<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number">number</a></span>
-
-
-
-                    
-                </td>
-
-                
-                    <td class="attributes">
-                        
-                            &lt;optional&gt;
-                        
-                        
-                        
-                    </td>
-                
-
-                
-                    <td class="default">
-                        
-                    </td>
-                
-
-                <td class="description last">
-                    Scaling factor (type=visual only)
-                </td>
-            </tr>
-            </td>
-        
-    </tbody>
-</table>
-
-                    </td>
-                </tr>
             </td>
         
     </tbody>
@@ -5362,7 +4606,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1621">line 1621</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1637">line 1637</a>
         </value>
     
 </div>
@@ -5385,6 +4629,115 @@ available and thus won't be visible.</value>
     
 
     
+
+    
+</div>
+
+            </div>
+        
+            <div class="subsection-entry subsection-method">
+                
+<div class="section-wrap">
+    
+        <h4 class="name" id="getZoom"><span class="type-signature"></span>getZoom<span class="signature">()</span><span class="type-signature"> &rarr; {<a href="module-common.html#~ZoomOptions">ZoomOptions</a>|<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined">undefined</a>}</span></h4>
+
+        
+    
+
+
+    
+
+
+    
+
+    
+
+<div class="details">
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <key class="tag-source">Source:</key>
+        <value class="tag-source">
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1676">line 1676</a>
+        </value>
+    
+</div>
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h5 class="h5-returns">Returns:</h5>
+        
+                
+
+
+<dl class="param-type">
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type"><a href="module-common.html#~ZoomOptions">ZoomOptions</a></span>
+|
+
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined">undefined</a></span>
+
+
+
+    </dd>
+</dl>
+
+        
 
     
 </div>
@@ -5543,7 +4896,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1658">line 1658</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1693">line 1693</a>
         </value>
     
 </div>
@@ -5680,7 +5033,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1672">line 1672</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1731">line 1731</a>
         </value>
     
 </div>
@@ -5850,7 +5203,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1702">line 1702</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1761">line 1761</a>
         </value>
     
 </div>
@@ -5883,7 +5236,7 @@ available and thus won't be visible.</value>
                 
 <div class="section-wrap">
     
-        <h4 class="name" id="applyDataZoom"><span class="type-signature type-signature-protected">(protected) </span>applyDataZoom<span class="signature">()</span><span class="type-signature"></span></h4>
+        <h4 class="name" id="applyAnchorZoom"><span class="type-signature type-signature-protected">(protected) </span>applyAnchorZoom<span class="signature">(state)</span><span class="type-signature"></span></h4>
 
         
     
@@ -5897,183 +5250,6 @@ available and thus won't be visible.</value>
     
 
 <div class="details">
-    
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-        <key class="tag-source">Source:</key>
-        <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1755">line 1755</a>
-        </value>
-    
-</div>
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-</div>
-
-            </div>
-        
-            <div class="subsection-entry subsection-method">
-                
-<div class="section-wrap">
-    
-        <h4 class="name" id="applyVisualZoom"><span class="type-signature type-signature-protected">(protected) </span>applyVisualZoom<span class="signature">()</span><span class="type-signature"></span></h4>
-
-        
-    
-
-
-    
-
-
-    
-
-    
-
-<div class="details">
-    
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-        <key class="tag-source">Source:</key>
-        <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1772">line 1772</a>
-        </value>
-    
-</div>
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-</div>
-
-            </div>
-        
-            <div class="subsection-entry subsection-method">
-                
-<div class="section-wrap">
-    
-        <h4 class="name" id="beforeRender"><span class="type-signature type-signature-protected">(protected) </span>beforeRender<span class="signature">(options<span class="signature-attributes">opt</span>)</span><span class="type-signature"></span></h4>
-
-        
-    
-
-
-    
-
-
-    
-
-    
-
-<div class="details">
-    
-        <key class="tag-description">Description:</key>
-        <value class="tag-description">Called before any visual reflow/painting</value>
     
 
 
@@ -6110,9 +5286,6 @@ available and thus won't be visible.</value>
             
             <th class="type">Type</th>
             
-                
-                <th class="attributes"></th>
-            
             
             <th class="description last">Description</th>
         </tr>
@@ -6122,7 +5295,7 @@ available and thus won't be visible.</value>
         
             <tr>
                 
-                    <td class="name"><code>options</code></td>
+                    <td class="name"><code>state</code></td>
                 
 
                 <td class="type">
@@ -6136,112 +5309,17 @@ available and thus won't be visible.</value>
                 </td>
 
                 
-                    <td class="attributes">
-                        
-                            &lt;optional&gt;
-                        
-                        
-                        
-                    </td>
-                
 
                 
 
                 <td class="description last">
-                    Render options
+                    render state object
                 </td>
             </tr>
             </td>
         
     </tbody>
 </table>
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-        <key class="tag-source">Source:</key>
-        <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1795">line 1795</a>
-        </value>
-    
-</div>
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-</div>
-
-            </div>
-        
-            <div class="subsection-entry subsection-method">
-                
-<div class="section-wrap">
-    
-        <h4 class="name" id="adjustScale"><span class="type-signature type-signature-protected">(protected) </span>adjustScale<span class="signature">()</span><span class="type-signature"></span></h4>
-
-        
-    
-
-
-    
-
-
-    
-
-    
-
-<div class="details">
-    
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
 
     
 
@@ -6295,7 +5373,7 @@ available and thus won't be visible.</value>
                 
 <div class="section-wrap">
     
-        <h4 class="name" id="doLayout"><span class="type-signature type-signature-abstract, protected">(abstract, protected) </span>doLayout<span class="signature">()</span><span class="type-signature"></span></h4>
+        <h4 class="name" id="applyVisualZoom"><span class="type-signature type-signature-protected">(protected) </span>applyVisualZoom<span class="signature">(state)</span><span class="type-signature"></span></h4>
 
         
     
@@ -6331,6 +5409,56 @@ available and thus won't be visible.</value>
     
 
     
+        <h4 class="subsection-title">Parameters:</h4>
+        
+
+<table class="params">
+    
+    
+    <thead>
+        <tr>
+            
+                
+                <th class="name">Name</th>
+            
+            <th class="type">Type</th>
+            
+            
+            <th class="description last">Description</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        
+            <tr>
+                
+                    <td class="name"><code>state</code></td>
+                
+
+                <td class="type">
+                    
+                        
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object">object</a></span>
+
+
+
+                    
+                </td>
+
+                
+
+                
+
+                <td class="description last">
+                    render state object
+                </td>
+            </tr>
+            </td>
+        
+    </tbody>
+</table>
+
+    
 
     
 
@@ -6349,7 +5477,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1843">line 1843</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1832">line 1832</a>
         </value>
     
 </div>
@@ -6382,7 +5510,147 @@ available and thus won't be visible.</value>
                 
 <div class="section-wrap">
     
-        <h4 class="name" id="afterRender"><span class="type-signature type-signature-protected">(protected) </span>afterRender<span class="signature">()</span><span class="type-signature"></span></h4>
+        <h4 class="name" id="emplaceRenderData"><span class="type-signature type-signature-protected">(protected) </span>emplaceRenderData<span class="signature">(state)</span><span class="type-signature"></span></h4>
+
+        
+    
+
+
+    
+
+
+    
+
+    
+
+<div class="details">
+    
+        <key class="tag-description">Description:</key>
+        <value class="tag-description">Slice and/or resample data for the view</value>
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h4 class="subsection-title">Parameters:</h4>
+        
+
+<table class="params">
+    
+    
+    <thead>
+        <tr>
+            
+                
+                <th class="name">Name</th>
+            
+            <th class="type">Type</th>
+            
+            
+            <th class="description last">Description</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        
+            <tr>
+                
+                    <td class="name"><code>state</code></td>
+                
+
+                <td class="type">
+                    
+                        
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object">object</a></span>
+
+
+
+                    
+                </td>
+
+                
+
+                
+
+                <td class="description last">
+                    render state object
+                </td>
+            </tr>
+            </td>
+        
+    </tbody>
+</table>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <key class="tag-source">Source:</key>
+        <value class="tag-source">
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1857">line 1857</a>
+        </value>
+    
+</div>
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</div>
+
+            </div>
+        
+            <div class="subsection-entry subsection-method">
+                
+<div class="section-wrap">
+    
+        <h4 class="name" id="adjustScale"><span class="type-signature type-signature-protected">(protected) </span>adjustScale<span class="signature">(state)</span><span class="type-signature"></span></h4>
 
         
     
@@ -6418,6 +5686,56 @@ available and thus won't be visible.</value>
     
 
     
+        <h4 class="subsection-title">Parameters:</h4>
+        
+
+<table class="params">
+    
+    
+    <thead>
+        <tr>
+            
+                
+                <th class="name">Name</th>
+            
+            <th class="type">Type</th>
+            
+            
+            <th class="description last">Description</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        
+            <tr>
+                
+                    <td class="name"><code>state</code></td>
+                
+
+                <td class="type">
+                    
+                        
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object">object</a></span>
+
+
+
+                    
+                </td>
+
+                
+
+                
+
+                <td class="description last">
+                    render state object
+                </td>
+            </tr>
+            </td>
+        
+    </tbody>
+</table>
+
+    
 
     
 
@@ -6436,7 +5754,418 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1850">line 1850</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1883">line 1883</a>
+        </value>
+    
+</div>
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</div>
+
+            </div>
+        
+            <div class="subsection-entry subsection-method">
+                
+<div class="section-wrap">
+    
+        <h4 class="name" id="applyRenderState"><span class="type-signature type-signature-protected">(protected) </span>applyRenderState<span class="signature">(state)</span><span class="type-signature"></span></h4>
+
+        
+    
+
+
+    
+
+
+    
+
+    
+
+<div class="details">
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h4 class="subsection-title">Parameters:</h4>
+        
+
+<table class="params">
+    
+    
+    <thead>
+        <tr>
+            
+                
+                <th class="name">Name</th>
+            
+            <th class="type">Type</th>
+            
+            
+            <th class="description last">Description</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        
+            <tr>
+                
+                    <td class="name"><code>state</code></td>
+                
+
+                <td class="type">
+                    
+                        
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object">object</a></span>
+
+
+
+                    
+                </td>
+
+                
+
+                
+
+                <td class="description last">
+                    render state object
+                </td>
+            </tr>
+            </td>
+        
+    </tbody>
+</table>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <key class="tag-source">Source:</key>
+        <value class="tag-source">
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1904">line 1904</a>
+        </value>
+    
+</div>
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</div>
+
+            </div>
+        
+            <div class="subsection-entry subsection-method">
+                
+<div class="section-wrap">
+    
+        <h4 class="name" id="doLayout"><span class="type-signature type-signature-abstract, protected">(abstract, protected) </span>doLayout<span class="signature">(state)</span><span class="type-signature"></span></h4>
+
+        
+    
+
+
+    
+
+
+    
+
+    
+
+<div class="details">
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h4 class="subsection-title">Parameters:</h4>
+        
+
+<table class="params">
+    
+    
+    <thead>
+        <tr>
+            
+                
+                <th class="name">Name</th>
+            
+            <th class="type">Type</th>
+            
+            
+            <th class="description last">Description</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        
+            <tr>
+                
+                    <td class="name"><code>state</code></td>
+                
+
+                <td class="type">
+                    
+                        
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object">object</a></span>
+
+
+
+                    
+                </td>
+
+                
+
+                
+
+                <td class="description last">
+                    render state object
+                </td>
+            </tr>
+            </td>
+        
+    </tbody>
+</table>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <key class="tag-source">Source:</key>
+        <value class="tag-source">
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1918">line 1918</a>
+        </value>
+    
+</div>
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</div>
+
+            </div>
+        
+            <div class="subsection-entry subsection-method">
+                
+<div class="section-wrap">
+    
+        <h4 class="name" id="afterRender"><span class="type-signature type-signature-protected">(protected) </span>afterRender<span class="signature">(state)</span><span class="type-signature"></span></h4>
+
+        
+    
+
+
+    
+
+
+    
+
+    
+
+<div class="details">
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h4 class="subsection-title">Parameters:</h4>
+        
+
+<table class="params">
+    
+    
+    <thead>
+        <tr>
+            
+                
+                <th class="name">Name</th>
+            
+            <th class="type">Type</th>
+            
+            
+            <th class="description last">Description</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        
+            <tr>
+                
+                    <td class="name"><code>state</code></td>
+                
+
+                <td class="type">
+                    
+                        
+<span class="param-type"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object">object</a></span>
+
+
+
+                    
+                </td>
+
+                
+
+                
+
+                <td class="description last">
+                    render state object
+                </td>
+            </tr>
+            </td>
+        
+    </tbody>
+</table>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <key class="tag-source">Source:</key>
+        <value class="tag-source">
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1927">line 1927</a>
         </value>
     
 </div>
@@ -6573,7 +6302,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1858">line 1858</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1935">line 1935</a>
         </value>
     
 </div>
@@ -6729,7 +6458,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1866">line 1866</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1943">line 1943</a>
         </value>
     
 </div>
@@ -6885,7 +6614,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1874">line 1874</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1951">line 1951</a>
         </value>
     
 </div>
@@ -7041,7 +6770,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1882">line 1882</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1959">line 1959</a>
         </value>
     
 </div>
@@ -7197,7 +6926,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1890">line 1890</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1967">line 1967</a>
         </value>
     
 </div>
@@ -7353,7 +7082,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1898">line 1898</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1975">line 1975</a>
         </value>
     
 </div>
@@ -7509,7 +7238,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1906">line 1906</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1983">line 1983</a>
         </value>
     
 </div>
@@ -7665,7 +7394,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1914">line 1914</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1991">line 1991</a>
         </value>
     
 </div>
@@ -7774,7 +7503,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1921">line 1921</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1998">line 1998</a>
         </value>
     
 </div>
@@ -7861,7 +7590,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1934">line 1934</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line2011">line 2011</a>
         </value>
     
 </div>
@@ -8142,7 +7871,7 @@ available and thus won't be visible.</value>
     
         <key class="tag-source">Source:</key>
         <value class="tag-source">
-            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line1944">line 1944</a>
+            <a href="common.mjs.html">common.mjs</a>, <a href="common.mjs.html#line2021">line 2021</a>
         </value>
     
 </div>
