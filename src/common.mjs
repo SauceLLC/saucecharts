@@ -51,7 +51,7 @@ import * as colorMod from './color.mjs';
  * @property {boolean} [hideLast] - Hide the last (visual-high) label of the axis
  * @property {number} [tickLength=5] - Size of the tick marks
  * @property {function} [format] - Custom callback function for label values
- * @property {number|string} [padding] - Custom axis label padding.  CSS units permitted
+ * @property {number|string} [padding] - Custom axis label padding in CSS units
  * @property {number} [rotate] - Degrees of rotation.  Negative values on an xAxis will invert the alignment.
  */
 
@@ -61,13 +61,13 @@ import * as colorMod from './color.mjs';
  * @typedef TooltipOptions
  * @type {object}
  * @property {boolean} [disabled]
- * @property {BoxArray} [padding] - Padding offsets for tooltip box
  * @property {number} [linger=800] - Milliseconds to linger before hiding
+ * @property {boolean} [pointerEvents] - Does the tooltip respond to pointer interactions
  * @property {TooltipPosition} [position="leftright"] - Relative positioning of tooltip with
- *                                                      respect to the pointer
+ *           respect to the pointer
  * @property {function} [formatHeader] - Custom callback function for tooltip header
  * @property {function} [format] - Custom callback function for the entire tooltip (mutually exclusive
- *                                 with formatKey and formatValue)
+ *           with formatKey and formatValue)
  * @property {function} [formatKey] - Custom callback function for tooltip key
  * @property {function} [formatValue] - Custom callback function for tooltip value
  * @property {function} [formatFooter] - Custom callback function for tooltip footer
@@ -131,11 +131,22 @@ import * as colorMod from './color.mjs';
  */
 
 /**
+ * Zoom options
+ *
+ * @typedef ZoomOptions
+ * @type {object}
+ * @property {ValueRange} [xValueRange] - x axis data values
+ * @property {ValueRange} [yValueRange] - y axis data values
+ * @property {CoordTuple} [translate] - [x, y] coordinate offsets
+ * @property {number} [scale] - Scaling factor
+ */
+
+/**
  * Tooltip position event
  *
  * @event tooltip
  * @type {object}
- * @property {number} id - tooltip id
+ * @property {string} id - tooltip id
  * @property {boolean} active
  * @property {("pointer"|"api")} source - What triggered the tooltip
  * @property {Chart} chart
@@ -293,7 +304,7 @@ const resample = largestTriangleThreeBuckets;
  * @property {number} [yMax] - Maximum Y data value
  * @property {string} [title] - Visually displayed title of chart
  * @property {external:CSS_Color} [color] - The CSS color basis for this chart's data
- * @property {BoxArray} [padding] - Plot padding in DPI adjusted coordinates.
+ * @property {BoxArray} [padding] - Plot padding in CSS pixels
  * @property {number} [width] - Fixed width of plot
  * @property {number} [height] - Fixed height of plot
  * @property {TooltipOptions} [tooltip] - Tooltip options
@@ -861,7 +872,6 @@ export class Chart extends EventTarget {
                 footer,
                 graphics,
                 options: {
-                    padding: [0, 0, 0, 0],
                     position: 'leftright',
                     linger: 800,
                 },
@@ -869,9 +879,6 @@ export class Chart extends EventTarget {
                 state: {suspendRefCnt: 0},
             };
             root._tooltipViews.push(view);
-        }
-        if (options.padding != null) {
-            view.options.padding = options.padding;
         }
         if (options.position != null) {
             view.options.position = options.position;
@@ -1241,9 +1248,8 @@ export class Chart extends EventTarget {
     }
 
     /**
-     * @returns {boolean} Is the tooltip suspended or disabled
-     *
      * @param {string} [id] - ID of the tooltip to check
+     * @returns {boolean} Is the tooltip suspended or disabled
      */
     isTooltipAvailable(id=defaultTooltipId) {
         return this._isTooltipViewAvailable(this._tooltips.get(id).view);
@@ -1267,7 +1273,7 @@ export class Chart extends EventTarget {
     _establishTooltipViewState(view) {
         let positionCallback, hAlign, vAlign;
         if (typeof view.options.position === 'function') {
-            positionCallback = view.opptions.position;
+            positionCallback = view.options.position;
         } else {
             let tp = view.options.position;
             if (typeof tp === 'string') {
@@ -1500,7 +1506,7 @@ export class Chart extends EventTarget {
         }
         let vAlign, hAlign;
         if (state.positionCallback) {
-            [vAlign, hAlign] = state.positionCallback({
+            ({0: vAlign, 1: hAlign} = state.positionCallback({
                 id: view.id,
                 chart: this,
                 minX,
@@ -1508,7 +1514,7 @@ export class Chart extends EventTarget {
                 maxX,
                 maxY,
                 contents,
-            });
+            }));
         } else {
             hAlign = state.hAlign === 'leftright' ?
                 (centerX >= this._boxWidth * 0.5 ? 'left' : 'right') :
@@ -1625,11 +1631,7 @@ export class Chart extends EventTarget {
     }
 
     /**
-     * @param {object} options
-     * @param {ValueRange} [options.xValueRange] - x axis data values (type=data only)
-     * @param {ValueRange} [options.yValueRange] - y axis data values (type=data only)
-     * @param {CoordTuple} [options.translate] - [x, y] coordinate offsets (type=visual only)
-     * @param {number} [options.scale] - Scaling factor (type=visual only)
+     * @param {ZoomOptions} [options] - Set chart zoom or clear it with empty/null/undefined
      */
     setZoom(options) {
         return this._setZoom(options, 'api');
@@ -1665,6 +1667,22 @@ export class Chart extends EventTarget {
             }
         });
         queueMicrotask(() => this.dispatchEvent(ev));
+    }
+
+    /**
+     * @returns {ZoomOptions|undefined}
+     */
+    getZoom() {
+        const state = this._zoomState;
+        if (!state.active) {
+            return;
+        }
+        return {
+            xValueRange: state.xValueRange,
+            yValueRange: state.yValueRange,
+            translate: state.translate,
+            scale: state.scale,
+        };
     }
 
     /**
@@ -1819,9 +1837,9 @@ export class Chart extends EventTarget {
             xOfft = this._zoomState.translate[0] / this._plotWidth * xRange;
             yOfft = this._zoomState.translate[1] / this._plotHeight * yRange;
         }
-        if (this._zoomState.scale) {
-            state.xMax = state.xMin + xRange / this._zoomState.scale[0];
-            state.yMax = state.yMin + yRange / this._zoomState.scale[1];
+        if (this._zoomState.scale && this._zoomState !== 1) {
+            state.xMax = state.xMin + xRange / this._zoomState.scale;
+            state.yMax = state.yMin + yRange / this._zoomState.scale;
         }
         state.xMin += xOfft;
         state.xMax += xOfft;

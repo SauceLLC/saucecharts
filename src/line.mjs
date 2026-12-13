@@ -11,12 +11,12 @@ import * as colorMod from './color.mjs';
  * @event brush
  * @type {object}
  * @property {boolean} active
- * @property {("pointer"|"api")} source - What triggered the brush
+ * @property {("pointer"|"snap"|"api")} source - What triggered the brush
  * @property {module:common.Chart} chart
- * @property {ValueRange} [xValueRange]
- * @property {ValueRange} [yValueRange]
- * @property {CoordRange} [xCoordRange]
- * @property {CoordRange} [yCoordRange]
+ * @property {number} [xValueStart]
+ * @property {number} [xValueEnd]
+ * @property {number} [xCoordStart]
+ * @property {number} [xCoordEnd]
  */
 
 /**
@@ -24,12 +24,15 @@ import * as colorMod from './color.mjs';
  * @property {boolean} [hidePoints] - Hide the data marker points on the line
  * @property {object} [brush] - Brush (i.e. selection) options
  * @property {boolean} [brush.disabled]
- * @property {("data"|"visual"} [brush.type="data"] - Customize the brush anchors during
+ * @property {("data"|"visual")} [brush.type="data"] - Customize the brush anchors during
  *           pointer interaction
  * @property {("data"|"visual"|null)} [brush.zoomType="data"] - Customize the zoom
  *           type for pointer based brushing; set to null to disable zoom on brush finish
  * @property {boolean} [brush.showTooltip] - Allow showing tooltip when actively brushing
  * @property {boolean} [brush.clipMask] - Visually clip the brush selection to the data area
+ * @property {boolean} [brush.shared] - When this chart is part of a group of charts,
+ *                     pointer interactions can trigger a brush update for multiple chart
+ *                     instances who all have this property set to true.
  * @property {boolean} [brush.passive] - Do not allow pointer interaction
  * @property {boolean} [brush.snap] - Snap the brush to the nearest data entries
  * @property {number} [brush.handleWidth=8] - How wide to make the brush size handles
@@ -787,7 +790,7 @@ export class LineChart extends common.Chart {
                 } else if (state.xValueEnd != null) {
                     brush.xValueEnd = snapValueEnd;
                 }
-                this._setBrush(brush, 'update', /*noUpdate*/ true);
+                this._setBrush(brush, 'snap', /*noUpdate*/ true);
             }
         }
         if (!Number.isFinite(x1) || !Number.isFinite(x2)) {
@@ -844,21 +847,19 @@ export class LineChart extends common.Chart {
         if (zoomType === 'data') {
             zoom.xValueRange = [this.xCoordToValue(x1), this.xCoordToValue(x2)];
         } else if (zoomType === 'visual') {
-            const scale = [1, 1];
+            let scale = 1;
             const translate = [0, 0];
             if (this._zoomState.active) {
                 if (this._zoomState.scale) {
-                    scale[0] = this._zoomState.scale[0];
-                    scale[1] = this._zoomState.scale[1];
+                    scale = this._zoomState.scale;
                 }
                 if (this._zoomState.translate) {
-                    translate[0] = this._zoomState.translate[0];
-                    translate[1] = this._zoomState.translate[1];
+                    ({0: translate[0], 1: translate[1]} = this._zoomState.translate);
                 }
             }
             // Translate is always in pre-scaled coordinates..
-            translate[0] += (x1 - this._plotBox[3]) / scale[0];
-            scale[0] *= this._plotWidth / (x2 - x1);
+            translate[0] += (x1 - this._plotBox[3]) / scale;
+            scale *= this._plotWidth / (x2 - x1);
             zoom.scale = scale;
             zoom.translate = translate;
         } else {
