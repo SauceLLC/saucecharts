@@ -36,7 +36,7 @@ import * as colorMod from './color.mjs';
  * @property {boolean} [brush.passive] - Do not allow pointer interaction
  * @property {boolean} [brush.snap] - Snap the brush to the nearest data entries
  * @property {number} [brush.handleWidth=8] - How wide to make the brush size handles
- * @property {number} [brush.minPointerSpan=4] - How many pixels a pointer must move to satisify
+ * @property {number} [brush.minPointerSpan=4] - How many pixels a pointer must move to satisfy
  *           a new brush selection
  */
 

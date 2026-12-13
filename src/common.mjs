@@ -27,7 +27,7 @@ import * as colorMod from './color.mjs';
 /**
  * Chart Tooltip positions
  *
- * A string containing horizontal and/or veritical placement hints.
+ * A string containing horizontal and/or vertical placement hints.
  *
  * @example
  * "left below"
@@ -809,7 +809,7 @@ export class Chart extends EventTarget {
      * Add a new tooltip to this chart.
      *
      * @param {string} id - Identifier for this tooltip
-     * @param {TooltipOptions} - Options for this tooltip
+     * @param {TooltipOptions} options - Options for this tooltip
      */
     addTooltip(id, options={}) {
         if (this._tooltips.has(id)) {
@@ -1505,9 +1505,9 @@ export class Chart extends EventTarget {
         for (let i = contents.length; i < existingDots.length; i++) {
             existingDots[i].remove();
         }
-        let vAlign, hAlign;
+        let hAlign, vAlign;
         if (state.positionCallback) {
-            ({0: vAlign, 1: hAlign} = state.positionCallback({
+            ({0: hAlign, 1: vAlign} = state.positionCallback({
                 id: view.id,
                 chart: this,
                 minX,
