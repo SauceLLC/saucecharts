@@ -511,13 +511,11 @@ export class BarChart extends common.Chart {
     _makeBarPath(x, y, width, height) {
         const radius = Math.min(this.barRadius, width * 0.5, Math.abs(height));
         const rCtrl = height &lt; 0 ? -radius : radius;
-        const path = (
+        return (
             `M ${x},${y + height} v ${-height + rCtrl} q 0,${-rCtrl} ${radius},${-rCtrl} ` +
             `h ${width - (2 * radius)} q ${radius},0 ${radius},${rCtrl} ` +
             `v ${height - rCtrl} Z`
         );
-        if (path.match(/NaN|Infinity/)) debugger; // XXX
-        return path;
     }
 
     _schedGC() {

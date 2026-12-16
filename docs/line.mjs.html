@@ -216,7 +216,8 @@ import * as colorMod from './color.mjs';
  *
  * @event brush
  * @type {object}
- * @property {boolean} active
+ * @property {boolean} active - The selection is set and visible on the chart
+ * @property {boolean} livePointer - A pointer interaction is live
  * @property {("pointer"|"snap"|"api")} source - What triggered the brush
  * @property {module:common.Chart} chart
  * @property {number} [xValueStart]
@@ -740,6 +741,7 @@ export class LineChart extends common.Chart {
         const ev = new CustomEvent('brush', {
             detail: {
                 active: state.active,
+                livePointer: !!state.pointerEvent,
                 source,
                 chart: this,
                 xValueStart: state.xValueStart,
@@ -941,7 +943,6 @@ export class LineChart extends common.Chart {
                         chart.findNearestFromXCoord(move.xCoordEnd)?.x :
                         chart.findNearestFromXValue(move.xValueEnd)?.x;
                     if (!Number.isFinite(xValueStart) || !Number.isFinite(xValueEnd)) {
-                        debugger; // XXX
                         console.warn('brush is invalid after snap (possibly missing/bad data)');
                         continue;
                     }
