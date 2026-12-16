@@ -998,8 +998,6 @@ export class Chart extends EventTarget {
             entryEl.keyEl.replaceChildren(key);
             entryEl.valueEl.replaceChildren(value);
             return entryEl;
-        } else {
-            debugger; // XXX
         }
     }
 
@@ -2021,9 +2019,6 @@ export class Chart extends EventTarget {
     makePath(coords, {css, closed}={}) {
         if (!coords.length) {
             return '';
-        }
-        if (coords.some(x => !Number.isFinite(x[0]) || !Number.isFinite(x[1]))) {
-            debugger; // XXX
         }
         let path = closed ?
             `M ${coords[0][0]},${this._plotBox[2]} V ${coords[0][1]}` :
