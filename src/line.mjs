@@ -36,7 +36,7 @@ import * as colorMod from './color.mjs';
  *                     instances who all have this property set to true.
  * @property {boolean} [brush.passive] - Do not allow pointer interaction
  * @property {boolean} [brush.snap] - Snap the brush to the nearest data entries
- * @property {number} [brush.handleWidth=8] - How wide to make the brush size handles
+ * @property {number} [brush.handleWidth=6] - How wide to make the brush size handles
  * @property {number} [brush.minPointerSpan=4] - How many pixels a pointer must move to satisfy
  *           a new brush selection
  */
@@ -78,7 +78,7 @@ export class LineChart extends common.Chart {
             this.brush.zoomType = 'data';
         }
         this.brush.minPointerSpan ??= 4;
-        this.brush.handleWidth ??= 8;
+        this.brush.handleWidth ??= 6;
         this.segments = [];
         this._segmentEls = new Map();
         this._segmentFills = new Map();
