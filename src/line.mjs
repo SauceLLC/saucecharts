@@ -497,12 +497,28 @@ export class LineChart extends common.Chart {
         }
     }
 
-    _setBrush(options, source, _noUpdate) {
+    _setBrush(options, source) {
+        if (this._setBrushState(options, source)) {
+            const state = this._brushState;
+            cancelAnimationFrame(state.updateBrushAnimFrame);
+            if (state.active) {
+                state.updateBrushAnimFrame = requestAnimationFrame(() => this._updateBrush());
+            }
+        }
+    }
+
+    _setBrushState(options, source) {
         if (!source) {
             throw new Error("missing source");
         }
         const state = this._brushState;
-        cancelAnimationFrame(state.updateBrushAnimFrame);
+        const p = {
+            a: state.active,
+            vs: state.xValueStart,
+            ve: state.xValueEnd,
+            cs: state.xCoordStart,
+            ce: state.xCoordEnd
+        };
         if (options == null) {
             state.active = false;
             state.xValueStart = state.xValueEnd = null;
@@ -528,23 +544,26 @@ export class LineChart extends common.Chart {
                 throw new Error('incomplete brush range');
             }
             state.active = true;
-            if (!_noUpdate) {
-                state.updateBrushAnimFrame = requestAnimationFrame(() => this._updateBrush());
-            }
         }
-        const ev = new CustomEvent('brush', {
-            detail: {
-                active: state.active,
-                livePointer: !!state.pointerEvent,
-                source,
-                chart: this,
-                xValueStart: state.xValueStart,
-                xValueEnd: state.xValueEnd,
-                xCoordStart: state.xCoordStart,
-                xCoordEnd: state.xCoordEnd,
-            }
-        });
-        queueMicrotask(() => this.dispatchEvent(ev));
+        const changed = p.a !== state.active ||
+                        p.vs !== state.xValueStart || p.ve !== state.xValueEnd ||
+                        p.cs !== state.xCoordStart || p.ce !== state.xCoordEnd;
+        if (changed) {
+            const ev = new CustomEvent('brush', {
+                detail: {
+                    active: state.active,
+                    livePointer: !!state.pointerEvent,
+                    source,
+                    chart: this,
+                    xValueStart: state.xValueStart,
+                    xValueEnd: state.xValueEnd,
+                    xCoordStart: state.xCoordStart,
+                    xCoordEnd: state.xCoordEnd,
+                }
+            });
+            queueMicrotask(() => this.dispatchEvent(ev));
+        }
+        return changed;
     }
 
     onPointerDownForBrush(ev) {
@@ -791,7 +810,7 @@ export class LineChart extends common.Chart {
                 } else if (state.xValueEnd != null) {
                     brush.xValueEnd = snapValueEnd;
                 }
-                this._setBrush(brush, 'snap', /*noUpdate*/ true);
+                this._setBrushState(brush, 'snap');
             }
         }
         if (!Number.isFinite(x1) || !Number.isFinite(x2)) {
